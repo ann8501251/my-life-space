@@ -45,10 +45,11 @@ let active='全部收藏', entries=JSON.parse(localStorage.getItem(KEY)||'null')
 {id:'sample3',name:'寶寶用品與待辦',category:'寶寶準備',status:'準備中',description:'把用品、待買項目、使用心得和家人分享的資訊放在一起。',place:'日常',image:'',source:'',map:'',tags:['清單','準備中']}
 ];
 function persist(){localStorage.setItem(KEY,JSON.stringify(entries))}
-function render(){document.getElementById('categories').innerHTML=cats.map(c=>`<button class="chip ${c===active?'active':''}" onclick="active=${JSON.stringify(c)};render()">${c}</button>`).join('');
+function render(){document.getElementById('categories').innerHTML=cats.map(c=>`<button class="chip ${c===active?'active':''}" onclick="setCategory(this.dataset.category)" data-category="${esc(c)}">${c}</button>`).join('');
 let q=document.getElementById('search').value.toLowerCase();let list=entries.filter(e=>(active==='全部收藏'||e.category===active)&&[e.name,e.description,e.place,e.category,e.status].join(' ').toLowerCase().includes(q));
 document.getElementById('heading').textContent=active;document.getElementById('count').textContent=`${list.length} 個收藏`;
 document.getElementById('grid').innerHTML=list.length?list.map(e=>`<article class="card"><div class="photo">${e.image?`<img src="${esc(e.image)}" onerror="this.style.display='none'">`:`<div class="placeholder">${icon(e.category)}</div>`}<span class="status">${esc(e.status||'想收藏')}</span></div><div class="content"><div class="meta">${esc(e.category)}${e.place?' · '+esc(e.place):''}</div><div class="title">${esc(e.name)}</div><div class="desc">${esc(e.description||'尚未新增備註')}</div><div class="links">${e.source?`<a href="${esc(e.source)}" target="_blank" rel="noopener">原始連結 ↗</a>`:''}${e.map?`<a href="${esc(e.map)}" target="_blank" rel="noopener">Google 地圖 ↗</a>`:''}<a href="#" onclick="editEntry('${e.id}');return false">編輯</a></div></div></article>`).join(''):'<div class="empty">目前沒有符合的收藏。<br>可以新增一筆，或換個分類／關鍵字搜尋。</div>'}
+function setCategory(category){active=category;render()}
 function icon(c){return c.includes('房間')?'⌂':c.includes('寶寶')?'♡':c.includes('北海道')?'❄':c.includes('購物')?'✧':'✿'}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function openForm(){document.getElementById('entryForm').reset();document.getElementById('entryId').value='';document.getElementById('formTitle').textContent='新增收藏';document.getElementById('deleteBtn').style.display='none';document.getElementById('editor').showModal()}
@@ -60,4 +61,3 @@ function exportData(){let blob=new Blob([JSON.stringify(entries,null,2)],{type:'
 function importData(ev){let f=ev.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);if(!Array.isArray(data))throw Error();if(confirm('匯入會取代目前這個瀏覽器中的收藏，確定繼續？')){entries=data;persist();render()}}catch(e){alert('檔案格式不正確，請選擇先前匯出的 JSON 備份。')}ev.target.value=''};r.readAsText(f)}
 render();
 </script>
-</body></html>
