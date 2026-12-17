@@ -24,7 +24,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 28px));
 <header><div class="top"><div><div class="eyebrow">A LITTLE SPACE FOR EVERYTHING I LOVE</div><div class="brand">MY LIFE SPACE</div><div class="sub">生活收藏・靈感・計畫，一起慢慢整理</div></div><div class="actions"><button class="btn" onclick="exportData()">匯出備份</button><button class="btn" onclick="document.getElementById('importFile').click()">匯入資料</button><button class="btn primary" onclick="openForm()">＋ 新增收藏</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div></div></header>
 <div class="syncbar" id="syncbar"><span class="syncdot"></span>正在連接雲端資料庫…</div>
 <main>
-<div class="intro"><div><h1>待辦事項，準備中～把喜歡的事物，好好收藏起來。</h1><p>房間佈置、寶寶準備、旅行靈感和日常採購，都在這裡。</p></div><input class="search" id="search" placeholder="搜尋名稱、地區或關鍵字…" oninput="render()"></div>
+<div class="intro"><div><h1>把喜歡的事物，好好收藏起來。</h1><p>房間佈置、寶寶準備、旅行靈感和日常採購，都在這裡。</p></div><input class="search" id="search" placeholder="搜尋名稱、地區或關鍵字…" oninput="render()"></div>
 <div class="categories" id="categories"></div>
 <div class="sectionhead"><h2 id="heading">全部收藏</h2><span class="count" id="count"></span></div>
 <div class="grid" id="grid"></div>
