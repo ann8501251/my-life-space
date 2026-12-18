@@ -28,6 +28,7 @@ button.chip2.add{border-style:dashed;background:transparent;padding:7px 11px;cur
 footer{text-align:center;color:#aaa69d;font-size:11px;padding:30px}
 dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 28px));box-shadow:0 20px 80px #0003}dialog::backdrop{background:#25251f66}.modal{padding:22px}.modal h3{margin:0 0 16px}.field{display:flex;flex-direction:column;gap:5px;margin:11px 0}.field label{font-size:11px;color:#777}.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-size:13px;background:#fff}.field textarea{min-height:90px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modalfoot{display:flex;justify-content:space-between;margin-top:18px}
 .mtabs{display:flex;gap:6px;margin-bottom:12px}
+.imgrow{display:flex;gap:8px}.imgrow #image{flex:1;min-width:0}.imgrow .btn{white-space:nowrap}.prev{display:none;align-items:center;gap:10px;margin-top:6px}.prev img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .hint{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.6}.catrow{display:flex;justify-content:space-between;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px}.catrow small{color:var(--muted);margin-left:6px}.catrow .btn{padding:6px 10px}.catrow .btn:disabled{opacity:.3;cursor:default}.catrow .name{flex:1 1 110px;min-width:0;overflow-wrap:anywhere}.catrow .rowbtns{display:flex;gap:6px;flex-shrink:0}.catrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;font-size:13px}.catadd{display:flex;gap:8px;margin-top:16px}.catadd input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-size:13px}
 .stats{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:20px}.stat{display:flex;align-items:baseline;gap:6px;border:0;border-bottom:2px solid transparent;background:none;padding:2px 0;color:var(--ink);cursor:pointer;font:inherit}.stat b{font-size:20px;font-weight:700;line-height:1}.stat span{font-size:12px;color:#77776f}.stat.active{border-bottom-color:#667d69}.stat.active span{color:#4d6350}
 .syncbar{max-width:1120px;margin:0 auto;padding:9px 22px 0;font-size:11px;color:#77796f}.syncdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8b9b88;margin-right:6px}.syncdot.error{background:#bd6b60}
@@ -51,7 +52,8 @@ dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 28px));
 <div class="field"><label>名稱 *</label><input id="name" required placeholder="例如：娘家房間窗簾"></div>
 <div class="formrow"><div class="field"><label>大分類</label><select id="category"></select></div><div class="field"><label>進度</label><select id="status"></select></div></div>
 <div class="field"><label>簡短介紹／備註（可按 Enter 換行）</label><textarea id="description" placeholder="特色、尺寸、價格、為什麼想收藏…"></textarea></div>
-<div class="formrow"><div class="field"><label>子分類（跟著大分類）</label><select id="place"></select></div><div class="field"><label>圖片網址（選填）</label><input id="image" placeholder="https://…"></div></div>
+<div class="field"><label>子分類（跟著大分類）</label><select id="place"></select></div>
+<div class="field"><label>圖片（選填）：可以上傳圖片，或貼上圖片網址</label><div class="imgrow"><input id="image" placeholder="貼上圖片網址 https://…" oninput="imgData='';showPrev()"><button type="button" class="btn" onclick="$('imgFile').click()">上傳圖片</button><input id="imgFile" type="file" accept="image/*" hidden onchange="pickImage(event)"></div><div class="prev" id="prev"></div></div>
 <div class="field"><label>原始連結（IG／Threads／商品）</label><input id="source" type="url" placeholder="https://…"></div>
 <div class="field"><label>Google 地圖連結（選填）</label><input id="map" type="url" placeholder="https://maps.google.com/…"></div>
 <div class="modalfoot"><button type="button" class="btn" onclick="closeForm()">取消</button><div class="actions"><button type="button" class="btn" id="deleteBtn" style="display:none" onclick="deleteEntry()">刪除</button><button class="btn primary" id="saveBtn" type="submit">儲存</button></div></div>
@@ -86,7 +88,7 @@ let mk='cat',mc='',editingName=null;
 const $=id=>document.getElementById(id);
 function setSync(message,isError=false){$('syncbar').innerHTML=`<span class="syncdot ${isError?'error':''}"></span>${esc(message)}`}
 function localEntries(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');return Array.isArray(v)?v:null}catch{return null}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(entries))}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(entries))}catch(e){}} // 圖片較大時本機快取可能放不下，略過即可，資料以雲端為準
 function normalize(e){const now=new Date().toISOString();return {id:String(e.id||('e'+Date.now()+Math.random().toString(36).slice(2,7))),name:e.name||'',category:e.category||FALLBACK,status:e.status||'想收藏',description:e.description||'',place:e.place||'',image:e.image||'',source:e.source||'',map:e.map||'',created_at:e.created_at||now,updated_at:e.updated_at||now}}
 
 /* ---------- 分類／子分類／進度（共用邏輯） ---------- */
@@ -257,19 +259,35 @@ function render(){
 function setCategory(c){active=c;activeSub='';render()}
 function icon(c){return c.includes('房間')?'⌂':c.includes('寶寶')?'♡':c.includes('北海道')?'❄':c.includes('購物')?'✧':'✿'}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let imgData=''; // 直接上傳的圖片（壓縮後轉成文字存進資料庫）
+const IMG_HINT='已選擇上傳的圖片（貼上網址會取代它）';
+function showPrev(){const src=imgData||$('image').value.trim(),p=$('prev');if(!src){p.style.display='none';p.innerHTML='';return}p.style.display='flex';p.innerHTML=`<img src="${esc(src)}" onerror="this.style.display='none'"><button type="button" class="btn" onclick="clearImage()">移除圖片</button>`}
+function clearImage(){imgData='';$('image').value='';$('image').placeholder='貼上圖片網址 https://…';showPrev()}
+function pickImage(ev){
+ const f=ev.target.files[0];ev.target.value='';if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{const im=new Image();
+  im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+   imgData=c.toDataURL('image/jpeg',0.82);$('image').value='';$('image').placeholder=IMG_HINT;showPrev()};
+  im.onerror=()=>alert('這個檔案無法讀取，請換一張 JPG／PNG 圖片。');im.src=r.result};
+ r.readAsDataURL(f);
+}
 function openForm(){
  if(!ready){alert('雲端資料尚未載入完成，請稍後再試。');return}
  $('entryForm').reset();fillCategorySelect(active!==ALL?active:'');
  $('category').onchange=()=>fillSubSelect('');
  fillSubSelect(activeSub);fillStatusSelect(activeSt);
- $('entryId').value='';$('formTitle').textContent='新增收藏';$('deleteBtn').style.display='none';$('editor').showModal();
+ imgData='';$('image').placeholder='貼上圖片網址 https://…';showPrev();$('entryId').value='';$('formTitle').textContent='新增收藏';$('deleteBtn').style.display='none';$('editor').showModal();
 }
 function closeForm(){$('editor').close()}
 function editEntry(id){
  let e=entries.find(x=>x.id===id);if(!e)return;openForm();
  $('formTitle').textContent='編輯收藏';$('deleteBtn').style.display='inline-block';
  fillCategorySelect(e.category);fillSubSelect(e.place,e.category);fillStatusSelect(e.status);
- for(let k of ['name','description','image','source','map'])$(k).value=e[k]||'';
+ for(let k of ['name','description','source','map'])$(k).value=e[k]||'';
+ if((e.image||'').startsWith('data:')){imgData=e.image;$('image').placeholder=IMG_HINT}else $('image').value=e.image||'';
+ showPrev();
  $('entryId').value=id;
 }
 async function saveEntry(ev){
@@ -279,7 +297,7 @@ async function saveEntry(ev){
   const id=$('entryId').value,old=entries.find(x=>x.id===id),now=new Date().toISOString();
   const e={id:id||('e'+Date.now()+Math.random().toString(36).slice(2,7))};
   for(let k of ['name','category','status','place','image','source','map'])e[k]=$(k).value.trim();
-  e.description=$('description').value.trim();
+  e.description=$('description').value.trim();e.image=imgData||e.image;
   e.created_at=old?.created_at||now;e.updated_at=now;
   const {error}=await supabaseClient.from('entries').upsert(e,{onConflict:'id'});if(error)throw error;
   if(id)entries=entries.map(x=>x.id===id?e:x);else entries.unshift(e);
