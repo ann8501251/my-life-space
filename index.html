@@ -17,11 +17,12 @@ main{max-width:1120px;margin:auto;padding:24px 22px 60px}.intro{display:flex;jus
 .tags{display:flex;gap:6px;flex-wrap:wrap}.tag{background:#f3f1eb;color:#777469;padding:4px 7px;border-radius:5px;font-size:10px}.links{display:flex;gap:7px;margin-top:auto;padding-top:9px;flex-wrap:wrap;align-items:center}.lbtn{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;border:1px solid #cdd7ca;background:#f3f6f1;color:#4f664f;font:inherit;font-size:11px;line-height:1;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}.lbtn:hover{background:#e6ede3;border-color:#b7c5b3}.lbtn.map{background:#667d69;border-color:#667d69;color:#fff}.lbtn.map:hover{background:#586f5b;border-color:#586f5b}.lbtn.edit{margin-left:auto;background:#fff;border-color:var(--line);color:#77766f}.lbtn.edit:hover{background:#faf9f6;color:var(--ink)}.lbtn:focus-visible{outline:2px solid #667d69;outline-offset:2px}.empty{padding:50px 15px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
 footer{text-align:center;color:#aaa69d;font-size:11px;padding:30px}
 dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 28px));box-shadow:0 20px 80px #0003}dialog::backdrop{background:#25251f66}.modal{padding:22px}.modal h3{margin:0 0 16px}.field{display:flex;flex-direction:column;gap:5px;margin:11px 0}.field label{font-size:11px;color:#777}.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-size:13px;background:#fff}.field textarea{min-height:90px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modalfoot{display:flex;justify-content:space-between;margin-top:18px}
-.hint{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.6}.catrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px}.catrow small{color:var(--muted);margin-left:6px}.catrow .btn{padding:6px 10px}.catrow .btn.icon{padding:6px 9px}.catrow .btn:disabled{opacity:.3;cursor:default}.catrow .name{flex:1;min-width:0;overflow-wrap:anywhere}.catrow .rowbtns{display:flex;gap:6px;flex-shrink:0}.catrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;font-size:13px}.catadd{display:flex;gap:8px;margin-top:16px}.catadd input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-size:13px}
-.stats{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:20px}.stat{display:flex;align-items:baseline;gap:6px;border:0;border-bottom:2px solid transparent;background:none;padding:2px 0;color:var(--ink);cursor:pointer;font:inherit}.stat b{font-size:24px;font-weight:700;line-height:1}.stat span{font-size:12px;color:#77776f}.stat.active{border-bottom-color:#667d69}.stat.active span{color:#4d6350}.stat:focus-visible{outline:2px solid #667d69;outline-offset:3px}
+.hint{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.6}.catrow{display:flex;justify-content:space-between;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px}.catrow small{color:var(--muted);margin-left:6px}.catrow .btn{padding:6px 10px}.catrow .btn.icon{padding:6px 9px}.catrow .btn:disabled{opacity:.3;cursor:default}.catrow .name{flex:1 1 110px;min-width:0;overflow-wrap:anywhere}.catrow .rowbtns{display:flex;gap:6px;flex-shrink:0}.catrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;font-size:13px}.catadd{display:flex;gap:8px;margin-top:16px}.catadd input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-size:13px}
+.subcats{padding-top:0;margin-top:-8px}.chip.sub{padding:6px 11px;font-size:11px;background:transparent}.chip.sub em{font-style:normal;margin-left:5px;opacity:.55}.chip.sub.active{background:var(--sand);color:var(--ink);border-color:#cfc6b6;font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:20px}.stat{display:flex;align-items:baseline;gap:6px;border:0;border-bottom:2px solid transparent;background:none;padding:2px 0;color:var(--ink);cursor:pointer;font:inherit}.stat b{font-size:20px;font-weight:700;line-height:1}.stat span{font-size:12px;color:#77776f}.stat.active{border-bottom-color:#667d69}.stat.active span{color:#4d6350}.stat:focus-visible{outline:2px solid #667d69;outline-offset:3px}
 .syncbar{max-width:1120px;margin:0 auto;padding:9px 22px 0;font-size:11px;color:#77796f}.syncdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8b9b88;margin-right:6px}.syncdot.error{background:#bd6b60}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:135px}.top{align-items:flex-start;flex-direction:column}.intro{align-items:flex-start;flex-direction:column}.search{width:100%}}
-@media(max-width:480px){.lbtn{padding:6px 9px}.stats{gap:8px 16px}.stat b{font-size:20px}.grid{grid-template-columns:1fr 1fr;gap:10px}.photo{height:115px}.content{padding:11px}.title{font-size:14px}.desc{font-size:11px}.brand{font-size:26px}}
+@media(max-width:480px){.lbtn{padding:6px 9px}.stats{gap:8px 16px}.stat b{font-size:17px}.grid{grid-template-columns:1fr 1fr;gap:10px}.photo{height:115px}.content{padding:11px}.title{font-size:14px}.desc{font-size:11px}.brand{font-size:26px}}
 </style>
 </head>
 <body>
@@ -30,6 +31,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 28px));
 <main>
 <div class="intro"><div><h1>待辦事項，準備中~</h1><p>房間佈置、寶寶準備、旅行靈感和日常採購，都在這裡。</p></div><input class="search" id="search" placeholder="搜尋名稱、地區或關鍵字…" oninput="render()"></div>
 <div class="categories" id="categories"></div>
+<div class="categories subcats" id="subcats"></div>
 <div class="sectionhead"><h2 id="heading">全部收藏</h2><span class="count" id="count"></span></div>
 <div class="grid" id="grid"></div>
 </main><footer>MY LIFE SPACE · 把生活裡想做的事，慢慢變成喜歡的樣子。</footer>
@@ -38,17 +40,17 @@ dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 28px));
 <div class="field"><label>名稱 *</label><input id="name" required placeholder="例如：娘家房間窗簾"></div>
 <div class="formrow"><div class="field"><label>分類</label><select id="category"></select></div><div class="field"><label>進度</label><select id="status"><option>想收藏</option><option>準備中</option><option>已完成</option><option>已購買</option></select></div></div>
 <div class="field"><label>簡短介紹／備註（可按 Enter 換行）</label><textarea id="description" placeholder="特色、尺寸、價格、為什麼想收藏…"></textarea></div>
-<div class="formrow"><div class="field"><label>地區／標籤</label><input id="place" placeholder="例如：娘家、札幌"></div><div class="field"><label>圖片網址（選填）</label><input id="image" placeholder="https://…"></div></div>
+<div class="formrow"><div class="field"><label>子分類（在「管理分類」裡設定）</label><select id="place"></select></div><div class="field"><label>圖片網址（選填）</label><input id="image" placeholder="https://…"></div></div>
 <div class="field"><label>原始連結（IG／Threads／商品）</label><input id="source" type="url" placeholder="https://…"></div>
 <div class="field"><label>Google 地圖連結（選填）</label><input id="map" type="url" placeholder="https://maps.google.com/…"></div>
 <div class="modalfoot"><button type="button" class="btn" onclick="closeForm()">取消</button><div class="actions"><button type="button" class="btn" id="deleteBtn" style="display:none" onclick="deleteEntry()">刪除</button><button class="btn primary" id="saveBtn" type="submit">儲存</button></div></div>
 </form></dialog>
 
-<dialog id="catEditor"><div class="modal"><h3>管理分類</h3>
-<p class="hint">用 ▲▼ 調整順序，分類按鈕和下拉選單都會跟著變。改名或刪除分類時，裡面的收藏會一起處理，不會遺失；刪除的收藏會移到「其他收藏」。</p>
+<dialog id="catEditor"><div class="modal"><h3 id="catTitle">管理分類</h3>
+<p class="hint" id="catHint"></p>
 <div id="catList"></div>
 <div class="catadd"><input id="newCat" maxlength="20" placeholder="新分類名稱，例如：美食口袋名單" onkeydown="if(event.key==='Enter'){event.preventDefault();addCategory()}"><button type="button" class="btn primary" id="addCatBtn" onclick="addCategory()">新增分類</button></div>
-<div class="modalfoot"><span></span><button type="button" class="btn" onclick="closeCats()">完成</button></div>
+<div class="modalfoot"><button type="button" class="btn" id="catSwitch" onclick="switchCatMode()">管理子分類 →</button><button type="button" class="btn" onclick="closeCats()">完成</button></div>
 </div></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -63,7 +65,9 @@ const DEFAULT_CATS=['娘家房間佈置','寶寶準備','北海道旅遊','居�
 // 分類清單存在原本的 entries 資料表裡的一筆特殊資料（id 固定如下），所以不需要另外建表
 const CATS_ID='__categories__';
 let catList=[...DEFAULT_CATS];
-let active=ALL,entries=[],ready=false;
+let subList=[]; // 子分類清單（所有分類共用），每個收藏用「子分類」欄位（place）選一個
+let active=ALL,activeSub='',entries=[],ready=false;
+let subMode=false; // 管理視窗目前是在管理「子分類」(true) 還是「分類」(false)
 const $=id=>document.getElementById(id);
 function setSync(message,isError=false){$('syncbar').innerHTML=`<span class="syncdot ${isError?'error':''}"></span>${esc(message)}`}
 function localEntries(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');return Array.isArray(v)?v:null}catch{return null}}
@@ -73,9 +77,10 @@ function normalize(e){const now=new Date().toISOString();return {id:String(e.id|
 /* ---------- 分類 ---------- */
 let saveQ=Promise.resolve();
 function saveCategories(){const run=()=>doSaveCategories();const p=saveQ.then(run,run);saveQ=p.catch(()=>{});return p} // 連續操作時依序儲存
+function cleanSubs(){return subList.filter(Boolean)}
 async function doSaveCategories(){
  const now=new Date().toISOString();
- const row={id:CATS_ID,name:'【分類設定】請勿刪除',category:FALLBACK,status:'想收藏',description:JSON.stringify(catList),place:'',image:'',source:'',map:'',created_at:now,updated_at:now};
+ const row={id:CATS_ID,name:'【分類設定】請勿刪除',category:FALLBACK,status:'想收藏',description:JSON.stringify({cats:catList,subs:cleanSubs()}),place:'',image:'',source:'',map:'',created_at:now,updated_at:now};
  const {error}=await supabaseClient.from('entries').upsert(row,{onConflict:'id'});
  if(error)throw error;
 }
@@ -90,27 +95,40 @@ function fillCategorySelect(current){
  $('category').innerHTML=names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
  if(current)$('category').value=current;
 }
-function openCats(){$('newCat').value='';editingCat=null;renderCatManager();$('catEditor').showModal()}
+function openCats(sub=false){$('newCat').value='';editingCat=null;subMode=!!sub;renderCatManager();$('catEditor').showModal()}
 function closeCats(){editingCat=null;$('catEditor').close()}
+function switchCatMode(){subMode=!subMode;editingCat=null;$('newCat').value='';renderCatManager()}
 let editingCat=null;
 function renderCatManager(){
- $('catList').innerHTML=catList.map((name,i)=>{
-  const n=entries.filter(e=>e.category===name).length;
+ const sub=subMode;
+ $('catTitle').textContent=sub?'管理子分類':'管理分類';
+ $('catHint').textContent=sub?'子分類會顯示在分類按鈕的下面一排，每個收藏可以選一個，所有分類共用（例如地區：天神、博多、札幌）。改名會同步更新收藏；刪除只會清除收藏上的子分類，收藏本身不會被刪掉。':'用 ▲▼ 調整順序，分類按鈕和下拉選單都會跟著變。刪除分類時，裡面的收藏會移到「其他收藏」，不會遺失。';
+ $('newCat').placeholder=sub?'新子分類名稱，例如：札幌、天神':'新分類名稱，例如：美食口袋名單';
+ $('addCatBtn').textContent=sub?'新增子分類':'新增分類';
+ $('catSwitch').textContent=sub?'← 管理分類':'管理子分類 →';
+ const list=sub?subList:catList;
+ let html=list.map((name,i)=>{
   if(name===editingCat){
    return `<div class="catrow"><input id="renameInput" maxlength="20" value="${esc(name)}" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmRename()}"><div class="rowbtns"><button type="button" class="btn primary" onclick="confirmRename()">儲存</button><button type="button" class="btn" onclick="cancelRename()">取消</button></div></div>`;
   }
   const d=`data-name="${esc(name)}"`;
-  const up=`<button type="button" class="btn icon" ${d} onclick="moveCategory(this.dataset.name,-1)" aria-label="上移" ${i===0?'disabled':''}>▲</button>`;
-  const down=`<button type="button" class="btn icon" ${d} onclick="moveCategory(this.dataset.name,1)" aria-label="下移" ${i===catList.length-1?'disabled':''}>▼</button>`;
-  const ren=name===FALLBACK?'':`<button type="button" class="btn" ${d} onclick="startRename(this.dataset.name)">改名</button>`;
-  const del=name===FALLBACK?'':`<button type="button" class="btn" ${d} onclick="deleteCategory(this.dataset.name)">刪除</button>`;
+  const mv=sub?'moveSub':'moveCategory',dl=sub?'deleteSub':'deleteCategory';
+  const locked=!sub&&name===FALLBACK;
+  const n=sub?entries.filter(e=>e.place===name).length:entries.filter(e=>e.category===name).length;
+  const up=`<button type="button" class="btn icon" ${d} onclick="${mv}(this.dataset.name,-1)" aria-label="上移" ${i===0?'disabled':''}>▲</button>`;
+  const down=`<button type="button" class="btn icon" ${d} onclick="${mv}(this.dataset.name,1)" aria-label="下移" ${i===list.length-1?'disabled':''}>▼</button>`;
+  const ren=locked?'':`<button type="button" class="btn" ${d} onclick="startRename(this.dataset.name)">改名</button>`;
+  const del=locked?'':`<button type="button" class="btn" ${d} onclick="${dl}(this.dataset.name)">刪除</button>`;
   return `<div class="catrow"><span class="name">${esc(name)}<small>${n} 個收藏</small></span><div class="rowbtns">${up}${down}${ren}${del}</div></div>`;
  }).join('');
+ if(!list.length)html='<p class="hint">還沒有子分類，可以在下面新增。</p>';
+ $('catList').innerHTML=html;
  if(editingCat){const el=$('renameInput');if(el){el.focus();el.select()}}
 }
 function startRename(name){editingCat=name;renderCatManager()}
 function cancelRename(){editingCat=null;renderCatManager()}
 async function confirmRename(){
+ if(subMode)return confirmRenameSub();
  const old=editingCat;if(!old)return;
  const name=$('renameInput').value.trim();
  if(!name||name===old){cancelRename();return}
@@ -139,6 +157,7 @@ async function moveCategory(name,dir){
  catch(err){catList=prev;console.error(err);alert('調整順序失敗：\n'+(err.message||err));renderCatManager();render()}
 }
 async function addCategory(){
+ if(subMode)return addSub();
  const name=$('newCat').value.trim();if(!name)return;
  if(name===ALL||catList.includes(name)){alert('已經有這個分類了。');return}
  const btn=$('addCatBtn'),prev=[...catList];btn.disabled=true;
@@ -166,6 +185,68 @@ async function deleteCategory(name){
  }catch(err){catList=prev;console.error(err);alert('刪除分類失敗：\n'+(err.message||err));render();renderCatManager()}
 }
 
+/* ---------- 子分類（所有分類共用） ---------- */
+async function addSub(){
+ const name=$('newCat').value.trim();if(!name)return;
+ if(subList.includes(name)){alert('已經有這個子分類了。');return}
+ const btn=$('addCatBtn'),prev=[...subList];btn.disabled=true;
+ try{
+  subList.push(name);await saveCategories();
+  $('newCat').value='';renderCatManager();render();
+ }catch(err){subList=prev;console.error(err);alert('新增子分類失敗：\n'+(err.message||err));renderCatManager()}
+ finally{btn.disabled=false}
+}
+async function moveSub(name,dir){
+ const i=subList.indexOf(name),j=i+dir;
+ if(i<0||j<0||j>=subList.length)return;
+ const prev=[...subList];
+ [subList[i],subList[j]]=[subList[j],subList[i]];
+ renderCatManager();render();
+ try{await saveCategories()}
+ catch(err){subList=prev;console.error(err);alert('調整順序失敗：\n'+(err.message||err));renderCatManager();render()}
+}
+async function confirmRenameSub(){
+ const old=editingCat;if(!old)return;
+ const name=$('renameInput').value.trim();
+ if(!name||name===old){cancelRename();return}
+ if(subList.includes(name)){alert('已經有這個子分類了。');return}
+ const prev=[...subList],prevSub=activeSub;
+ try{
+  const n=entries.filter(e=>e.place===old).length;
+  if(n){
+   const {error}=await supabaseClient.from('entries').update({place:name,updated_at:new Date().toISOString()}).eq('place',old);
+   if(error)throw error;
+   entries=entries.map(e=>e.place===old?{...e,place:name}:e);persist();
+  }
+  subList=subList.map(x=>x===old?name:x);
+  await saveCategories();
+  if(activeSub===old)activeSub=name;
+  editingCat=null;renderCatManager();render();
+ }catch(err){subList=prev;activeSub=prevSub;console.error(err);alert('重新命名失敗：\n'+(err.message||err));renderCatManager();render()}
+}
+async function deleteSub(name){
+ const n=entries.filter(e=>e.place===name).length;
+ if(!confirm(n?`刪除子分類「${name}」？裡面的 ${n} 個收藏會保留，只是不再屬於任何子分類。`:`刪除子分類「${name}」？`))return;
+ const prev=[...subList],prevSub=activeSub;
+ try{
+  if(n){
+   const {error}=await supabaseClient.from('entries').update({place:'',updated_at:new Date().toISOString()}).eq('place',name);
+   if(error)throw error;
+   entries=entries.map(e=>e.place===name?{...e,place:''}:e);persist();
+  }
+  subList=subList.filter(x=>x!==name);
+  await saveCategories();
+  if(activeSub===name)activeSub='';
+  renderCatManager();render();
+ }catch(err){subList=prev;activeSub=prevSub;console.error(err);alert('刪除子分類失敗：\n'+(err.message||err));renderCatManager();render()}
+}
+function fillSubSelect(current){
+ const names=[...subList];
+ if(current&&!names.includes(current))names.push(current);
+ $('place').innerHTML='<option value="">（不分子分類）</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+ $('place').value=current||'';
+}
+
 /* ---------- 初始化 ---------- */
 async function init(){
  try{
@@ -175,7 +256,7 @@ async function init(){
   const cloud=data.filter(r=>String(r.id)!==CATS_ID);
   let dirty=!catRow;
   if(catRow){
-   try{const v=JSON.parse(catRow.description);if(Array.isArray(v)&&v.length)catList=v.map(String);else dirty=true}catch(e){dirty=true}
+   try{const v=JSON.parse(catRow.description);if(Array.isArray(v)&&v.length)catList=v.map(String);else if(v&&Array.isArray(v.cats)&&v.cats.length){catList=v.cats.map(String);const raw=Array.isArray(v.subs)?v.subs:(v.subs&&typeof v.subs==='object'?Object.values(v.subs).flat():[]);subList=[...new Set(raw.map(String).filter(Boolean))];if(v.subs&&!Array.isArray(v.subs))dirty=true}else dirty=true}catch(e){dirty=true}
   }
   if(cloud.length){
    entries=cloud.map(normalize);persist();setSync(`雲端同步完成 · ${entries.length} 個收藏`);
@@ -198,19 +279,29 @@ function renderStats(){
  const items=[{name:ALL,label:'全部',n:entries.length},...catList.map(c=>({name:c,label:c,n:entries.filter(e=>e.category===c).length}))];
  $('stats').innerHTML=items.map(it=>`<button type="button" class="stat ${it.name===active?'active':''}" data-category="${esc(it.name)}" onclick="setCategory(this.dataset.category)"><b>${it.n}</b><span>${esc(it.label)}</span></button>`).join('');
 }
+function renderSubs(){
+ if(activeSub&&!subList.includes(activeSub))activeSub='';
+ const base=active===ALL?entries:entries.filter(e=>e.category===active);
+ const chip=(label,val,n)=>`<button type="button" class="chip sub ${val===activeSub?'active':''}" data-sub="${esc(val)}" onclick="setSub(this.dataset.sub)">${esc(label)}<em>${n}</em></button>`;
+ let html=subList.length?chip('所有子分類','',base.length)+subList.map(x=>chip(x,x,base.filter(e=>e.place===x).length)).join(''):'';
+ html+=`<button type="button" class="chip sub manage" onclick="openCats(true)">＋ 管理子分類</button>`;
+ $('subcats').innerHTML=html;
+}
 function render(){
  renderStats();
  $('categories').innerHTML=[ALL,...catList].map(c=>`<button class="chip ${c===active?'active':''}" onclick="setCategory(this.dataset.category)" data-category="${esc(c)}">${esc(c)}</button>`).join('')+`<button class="chip manage" onclick="openCats()">＋ 管理分類</button>`;
- let q=$('search').value.toLowerCase();let list=entries.filter(e=>(active===ALL||e.category===active)&&[e.name,e.description,e.place,e.category,e.status].join(' ').toLowerCase().includes(q));
- $('heading').textContent=active;$('count').textContent=`${list.length} 個收藏`;
+ renderSubs();
+ let q=$('search').value.toLowerCase();let list=entries.filter(e=>(active===ALL||e.category===active)&&(!activeSub||e.place===activeSub)&&[e.name,e.description,e.place,e.category,e.status].join(' ').toLowerCase().includes(q));
+ $('heading').textContent=activeSub?`${active} · ${activeSub}`:active;$('count').textContent=`${list.length} 個收藏`;
  $('grid').innerHTML=list.length?list.map(e=>`<article class="card"><div class="photo">${e.image?`<img src="${esc(e.image)}" onerror="this.style.display='none'">`:`<div class="placeholder">${icon(e.category)}</div>`}<span class="status">${esc(e.status||'想收藏')}</span></div><div class="content"><div class="meta">${esc(e.category)}${e.place?' · '+esc(e.place):''}</div><div class="title">${esc(e.name)}</div><div class="desc">${esc(e.description||'尚未新增備註')}</div><div class="links">${e.source?`<a class="lbtn" href="${esc(e.source)}" target="_blank" rel="noopener">原始連結 ↗</a>`:''}${e.map?`<a class="lbtn map" href="${esc(e.map)}" target="_blank" rel="noopener">Google 地圖 ↗</a>`:''}<button type="button" class="lbtn edit" onclick="editEntry('${esc(e.id)}')">✎ 編輯</button></div></div></article>`).join(''):'<div class="empty">目前沒有符合的收藏。<br>可以新增一筆，或換個分類／關鍵字搜尋。</div>';
 }
 function setCategory(category){active=category;render()}
+function setSub(v){activeSub=v;render()}
 function icon(c){return c.includes('房間')?'⌂':c.includes('寶寶')?'♡':c.includes('北海道')?'❄':c.includes('購物')?'✧':'✿'}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function openForm(){if(!ready){alert('雲端資料尚未載入完成，請稍後再試。');return}$('entryForm').reset();fillCategorySelect(active!==ALL?active:'');$('entryId').value='';$('formTitle').textContent='新增收藏';$('deleteBtn').style.display='none';$('editor').showModal()}
+function openForm(){if(!ready){alert('雲端資料尚未載入完成，請稍後再試。');return}$('entryForm').reset();fillCategorySelect(active!==ALL?active:'');fillSubSelect(activeSub);$('entryId').value='';$('formTitle').textContent='新增收藏';$('deleteBtn').style.display='none';$('editor').showModal()}
 function closeForm(){$('editor').close()}
-function editEntry(id){let e=entries.find(x=>x.id===id);if(!e)return;openForm();$('formTitle').textContent='編輯收藏';$('deleteBtn').style.display='inline-block';fillCategorySelect(e.category);for(let k of ['name','category','status','description','place','image','source','map'])$(k).value=e[k]||'';$('entryId').value=id}
+function editEntry(id){let e=entries.find(x=>x.id===id);if(!e)return;openForm();$('formTitle').textContent='編輯收藏';$('deleteBtn').style.display='inline-block';fillCategorySelect(e.category);fillSubSelect(e.place);for(let k of ['name','category','status','description','place','image','source','map'])$(k).value=e[k]||'';$('entryId').value=id}
 async function saveEntry(ev){
  ev.preventDefault();if(!ready)return;
  const btn=$('saveBtn');btn.disabled=true;btn.textContent='儲存中…';
