@@ -10,11 +10,14 @@ header{padding:34px max(22px,calc((100vw - 1120px)/2)) 22px;background:linear-gr
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px}.eyebrow{font-size:11px;letter-spacing:2px;color:#77796f}.brand{font-family:Georgia,serif;font-size:30px;letter-spacing:1px;margin:7px 0}.sub{color:#77776f;font-size:13px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:10px;font-size:12px;cursor:pointer}.btn.primary{background:#657b68;color:white;border-color:#657b68}
 main{max-width:1120px;margin:auto;padding:24px 22px 60px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.intro h1{font-size:21px;font-weight:600;margin:0 0 6px}.intro p{font-size:13px;color:var(--muted);margin:0}.search{width:min(300px,100%);padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:13px}
-.categories{display:flex;gap:8px;overflow:auto;padding:2px 0 18px}.chip{white-space:nowrap;border:1px solid var(--line);border-radius:30px;padding:8px 13px;background:#fff;color:#68675f;font-size:12px;cursor:pointer}.chip.active{background:#667d69;color:#fff;border-color:#667d69}
+.categories{display:flex;gap:8px;overflow:auto;padding:2px 0 18px}.chip{white-space:nowrap;border:1px solid var(--line);border-radius:30px;padding:8px 13px;background:#fff;color:#68675f;font-size:12px;cursor:pointer}.chip.active{background:#667d69;color:#fff;border-color:#667d69}.chip.manage{border-style:dashed;color:#657b68;background:transparent}
 .sectionhead{display:flex;justify-content:space-between;align-items:center;margin:10px 0 14px}.sectionhead h2{font-size:15px;margin:0;font-weight:600}.count{font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #34332f08;display:flex;flex-direction:column;min-width:0}.photo{height:165px;background:linear-gradient(135deg,#e9e7df,#f4f2ec);position:relative;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.placeholder{height:100%;display:grid;place-items:center;font-size:34px;color:#a6a69a}.status{position:absolute;top:12px;left:12px;background:#ffffffdf;padding:5px 9px;border-radius:20px;font-size:10px}.content{padding:14px 15px 15px;display:flex;flex-direction:column;gap:8px;flex:1}.meta{font-size:10px;color:#829080;letter-spacing:.5px}.title{font-size:16px;font-weight:600}.desc{font-size:12px;color:#77766f;line-height:1.65;min-height:38px}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{background:#f3f1eb;color:#777469;padding:4px 7px;border-radius:5px;font-size:10px}.links{display:flex;gap:8px;margin-top:auto;padding-top:7px;flex-wrap:wrap}.links a{font-size:11px;color:#637b66;text-decoration:none;border-bottom:1px solid #cbd4c8;padding-bottom:2px}.empty{padding:50px 15px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #34332f08;display:flex;flex-direction:column;min-width:0}.photo{height:165px;background:linear-gradient(135deg,#e9e7df,#f4f2ec);position:relative;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.placeholder{height:100%;display:grid;place-items:center;font-size:34px;color:#a6a69a}.status{position:absolute;top:12px;left:12px;background:#ffffffdf;padding:5px 9px;border-radius:20px;font-size:10px}.content{padding:14px 15px 15px;display:flex;flex-direction:column;gap:8px;flex:1}.meta{font-size:10px;color:#829080;letter-spacing:.5px}.title{font-size:16px;font-weight:600}
+.desc{font-size:12px;color:#77766f;line-height:1.65;min-height:38px;white-space:pre-line;overflow-wrap:anywhere}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{background:#f3f1eb;color:#777469;padding:4px 7px;border-radius:5px;font-size:10px}.links{display:flex;gap:8px;margin-top:auto;padding-top:7px;flex-wrap:wrap}.links a{font-size:11px;color:#637b66;text-decoration:none;border-bottom:1px solid #cbd4c8;padding-bottom:2px}.empty{padding:50px 15px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
 footer{text-align:center;color:#aaa69d;font-size:11px;padding:30px}
-dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 28px));box-shadow:0 20px 80px #0003}dialog::backdrop{background:#25251f66}.modal{padding:22px}.modal h3{margin:0 0 16px}.field{display:flex;flex-direction:column;gap:5px;margin:11px 0}.field label{font-size:11px;color:#777}.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-size:13px;background:#fff}.field textarea{min-height:70px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modalfoot{display:flex;justify-content:space-between;margin-top:18px}
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 28px));box-shadow:0 20px 80px #0003}dialog::backdrop{background:#25251f66}.modal{padding:22px}.modal h3{margin:0 0 16px}.field{display:flex;flex-direction:column;gap:5px;margin:11px 0}.field label{font-size:11px;color:#777}.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-size:13px;background:#fff}.field textarea{min-height:90px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modalfoot{display:flex;justify-content:space-between;margin-top:18px}
+.hint{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.6}.catrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px}.catrow small{color:var(--muted);margin-left:6px}.catrow .btn{padding:6px 10px}.catrow .btn.icon{padding:6px 9px}.catrow .btn:disabled{opacity:.3;cursor:default}.catrow .name{flex:1;min-width:0;overflow-wrap:anywhere}.catrow .rowbtns{display:flex;gap:6px;flex-shrink:0}.catrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;font-size:13px}.catadd{display:flex;gap:8px;margin-top:16px}.catadd input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-size:13px}
 .syncbar{max-width:1120px;margin:0 auto;padding:9px 22px 0;font-size:11px;color:#77796f}.syncdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8b9b88;margin-right:6px}.syncdot.error{background:#bd6b60}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:135px}.top{align-items:flex-start;flex-direction:column}.intro{align-items:flex-start;flex-direction:column}.search{width:100%}}
 @media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:10px}.photo{height:115px}.content{padding:11px}.title{font-size:14px}.desc{font-size:11px}.brand{font-size:26px}}
@@ -29,75 +32,198 @@ dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 28px));
 <div class="sectionhead"><h2 id="heading">全部收藏</h2><span class="count" id="count"></span></div>
 <div class="grid" id="grid"></div>
 </main><footer>MY LIFE SPACE · 把生活裡想做的事，慢慢變成喜歡的樣子。</footer>
+
 <dialog id="editor"><form class="modal" id="entryForm" onsubmit="saveEntry(event)"><h3 id="formTitle">新增收藏</h3><input type="hidden" id="entryId">
 <div class="field"><label>名稱 *</label><input id="name" required placeholder="例如：娘家房間窗簾"></div>
-<div class="formrow"><div class="field"><label>分類</label><select id="category"><option>娘家房間佈置</option><option>寶寶準備</option><option>北海道旅遊</option><option>居家生活</option><option>購物採買</option><option>其他收藏</option></select></div><div class="field"><label>進度</label><select id="status"><option>想收藏</option><option>準備中</option><option>已完成</option><option>已購買</option></select></div></div>
-<div class="field"><label>簡短介紹／備註</label><textarea id="description" placeholder="特色、尺寸、價格、為什麼想收藏…"></textarea></div>
+<div class="formrow"><div class="field"><label>分類</label><select id="category"></select></div><div class="field"><label>進度</label><select id="status"><option>想收藏</option><option>準備中</option><option>已完成</option><option>已購買</option></select></div></div>
+<div class="field"><label>簡短介紹／備註（可按 Enter 換行）</label><textarea id="description" placeholder="特色、尺寸、價格、為什麼想收藏…"></textarea></div>
 <div class="formrow"><div class="field"><label>地區／標籤</label><input id="place" placeholder="例如：娘家、札幌"></div><div class="field"><label>圖片網址（選填）</label><input id="image" placeholder="https://…"></div></div>
 <div class="field"><label>原始連結（IG／Threads／商品）</label><input id="source" type="url" placeholder="https://…"></div>
 <div class="field"><label>Google 地圖連結（選填）</label><input id="map" type="url" placeholder="https://maps.google.com/…"></div>
 <div class="modalfoot"><button type="button" class="btn" onclick="closeForm()">取消</button><div class="actions"><button type="button" class="btn" id="deleteBtn" style="display:none" onclick="deleteEntry()">刪除</button><button class="btn primary" id="saveBtn" type="submit">儲存</button></div></div>
 </form></dialog>
+
+<dialog id="catEditor"><div class="modal"><h3>管理分類</h3>
+<p class="hint">用 ▲▼ 調整順序，分類按鈕和下拉選單都會跟著變。改名或刪除分類時，裡面的收藏會一起處理，不會遺失；刪除的收藏會移到「其他收藏」。</p>
+<div id="catList"></div>
+<div class="catadd"><input id="newCat" maxlength="20" placeholder="新分類名稱，例如：美食口袋名單" onkeydown="if(event.key==='Enter'){event.preventDefault();addCategory()}"><button type="button" class="btn primary" id="addCatBtn" onclick="addCategory()">新增分類</button></div>
+<div class="modalfoot"><span></span><button type="button" class="btn" onclick="closeCats()">完成</button></div>
+</div></dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL='https://cfeshaevrekfuqnteuty.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_noTdFiUVO0MLFZMzZOqKFw_mgTyvUeR';
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const KEY='my-life-space-v1';
-const cats=['全部收藏','娘家房間佈置','寶寶準備','北海道旅遊','居家生活','購物採買','其他收藏'];
-let active='全部收藏',entries=[],ready=false;
+const ALL='全部收藏';
+const FALLBACK='其他收藏'; // 刪除分類時，裡面的收藏會移到這裡；這個分類不能刪除
+const DEFAULT_CATS=['娘家房間佈置','寶寶準備','北海道旅遊','居家生活','購物採買','其他收藏'];
+// 分類清單存在原本的 entries 資料表裡的一筆特殊資料（id 固定如下），所以不需要另外建表
+const CATS_ID='__categories__';
+let catList=[...DEFAULT_CATS];
+let active=ALL,entries=[],ready=false;
 const $=id=>document.getElementById(id);
 function setSync(message,isError=false){$('syncbar').innerHTML=`<span class="syncdot ${isError?'error':''}"></span>${esc(message)}`}
 function localEntries(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');return Array.isArray(v)?v:null}catch{return null}}
 function persist(){localStorage.setItem(KEY,JSON.stringify(entries))}
-function normalize(e){const now=new Date().toISOString();return {id:String(e.id||('e'+Date.now()+Math.random().toString(36).slice(2,7))),name:e.name||'',category:e.category||'其他收藏',status:e.status||'想收藏',description:e.description||'',place:e.place||'',image:e.image||'',source:e.source||'',map:e.map||'',created_at:e.created_at||now,updated_at:e.updated_at||now}}
+function normalize(e){const now=new Date().toISOString();return {id:String(e.id||('e'+Date.now()+Math.random().toString(36).slice(2,7))),name:e.name||'',category:e.category||FALLBACK,status:e.status||'想收藏',description:e.description||'',place:e.place||'',image:e.image||'',source:e.source||'',map:e.map||'',created_at:e.created_at||now,updated_at:e.updated_at||now}}
+
+/* ---------- 分類 ---------- */
+let saveQ=Promise.resolve();
+function saveCategories(){const run=()=>doSaveCategories();const p=saveQ.then(run,run);saveQ=p.catch(()=>{});return p} // 連續操作時依序儲存
+async function doSaveCategories(){
+ const now=new Date().toISOString();
+ const row={id:CATS_ID,name:'【分類設定】請勿刪除',category:FALLBACK,status:'想收藏',description:JSON.stringify(catList),place:'',image:'',source:'',map:'',created_at:now,updated_at:now};
+ const {error}=await supabaseClient.from('entries').upsert(row,{onConflict:'id'});
+ if(error)throw error;
+}
+function addMissingCats(names){ // 收藏用到、但清單裡沒有的分類自動補上；並確保「其他收藏」存在
+ let changed=false;
+ for(const n of [FALLBACK,...names]){if(n&&n!==ALL&&!catList.includes(n)){catList.push(n);changed=true}}
+ return changed;
+}
+function fillCategorySelect(current){
+ const names=[...catList];
+ if(current&&!names.includes(current))names.push(current);
+ $('category').innerHTML=names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+ if(current)$('category').value=current;
+}
+function openCats(){$('newCat').value='';editingCat=null;renderCatManager();$('catEditor').showModal()}
+function closeCats(){editingCat=null;$('catEditor').close()}
+let editingCat=null;
+function renderCatManager(){
+ $('catList').innerHTML=catList.map((name,i)=>{
+  const n=entries.filter(e=>e.category===name).length;
+  if(name===editingCat){
+   return `<div class="catrow"><input id="renameInput" maxlength="20" value="${esc(name)}" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmRename()}"><div class="rowbtns"><button type="button" class="btn primary" onclick="confirmRename()">儲存</button><button type="button" class="btn" onclick="cancelRename()">取消</button></div></div>`;
+  }
+  const d=`data-name="${esc(name)}"`;
+  const up=`<button type="button" class="btn icon" ${d} onclick="moveCategory(this.dataset.name,-1)" aria-label="上移" ${i===0?'disabled':''}>▲</button>`;
+  const down=`<button type="button" class="btn icon" ${d} onclick="moveCategory(this.dataset.name,1)" aria-label="下移" ${i===catList.length-1?'disabled':''}>▼</button>`;
+  const ren=name===FALLBACK?'':`<button type="button" class="btn" ${d} onclick="startRename(this.dataset.name)">改名</button>`;
+  const del=name===FALLBACK?'':`<button type="button" class="btn" ${d} onclick="deleteCategory(this.dataset.name)">刪除</button>`;
+  return `<div class="catrow"><span class="name">${esc(name)}<small>${n} 個收藏</small></span><div class="rowbtns">${up}${down}${ren}${del}</div></div>`;
+ }).join('');
+ if(editingCat){const el=$('renameInput');if(el){el.focus();el.select()}}
+}
+function startRename(name){editingCat=name;renderCatManager()}
+function cancelRename(){editingCat=null;renderCatManager()}
+async function confirmRename(){
+ const old=editingCat;if(!old)return;
+ const name=$('renameInput').value.trim();
+ if(!name||name===old){cancelRename();return}
+ if(name===ALL||catList.includes(name)){alert('已經有這個分類了。');return}
+ const prev=[...catList],prevActive=active;
+ try{
+  const n=entries.filter(e=>e.category===old).length;
+  if(n){
+   const {error}=await supabaseClient.from('entries').update({category:name,updated_at:new Date().toISOString()}).eq('category',old);
+   if(error)throw error;
+   entries=entries.map(e=>e.category===old?{...e,category:name}:e);persist();
+  }
+  catList=catList.map(c=>c===old?name:c);
+  await saveCategories();
+  if(active===old)active=name;
+  editingCat=null;renderCatManager();render();
+ }catch(err){catList=prev;active=prevActive;console.error(err);alert('重新命名失敗：\n'+(err.message||err));renderCatManager();render()}
+}
+async function moveCategory(name,dir){
+ const i=catList.indexOf(name),j=i+dir;
+ if(i<0||j<0||j>=catList.length)return;
+ const prev=[...catList];
+ [catList[i],catList[j]]=[catList[j],catList[i]];
+ renderCatManager();render();
+ try{await saveCategories()}
+ catch(err){catList=prev;console.error(err);alert('調整順序失敗：\n'+(err.message||err));renderCatManager();render()}
+}
+async function addCategory(){
+ const name=$('newCat').value.trim();if(!name)return;
+ if(name===ALL||catList.includes(name)){alert('已經有這個分類了。');return}
+ const btn=$('addCatBtn'),prev=[...catList];btn.disabled=true;
+ try{
+  catList.push(name);await saveCategories();
+  $('newCat').value='';renderCatManager();render();
+ }catch(err){catList=prev;console.error(err);alert('新增分類失敗：\n'+(err.message||err))}
+ finally{btn.disabled=false}
+}
+async function deleteCategory(name){
+ if(name===FALLBACK||!catList.includes(name))return;
+ const n=entries.filter(e=>e.category===name).length;
+ if(!confirm(n?`刪除「${name}」？裡面的 ${n} 個收藏會移到「${FALLBACK}」。`:`刪除「${name}」？`))return;
+ const prev=[...catList];
+ try{
+  if(n){
+   const {error}=await supabaseClient.from('entries').update({category:FALLBACK,updated_at:new Date().toISOString()}).eq('category',name);
+   if(error)throw error;
+   entries=entries.map(e=>e.category===name?{...e,category:FALLBACK}:e);persist();
+  }
+  catList=catList.filter(x=>x!==name);
+  await saveCategories();
+  if(active===name)active=ALL;
+  renderCatManager();render();
+ }catch(err){catList=prev;console.error(err);alert('刪除分類失敗：\n'+(err.message||err));render();renderCatManager()}
+}
+
+/* ---------- 初始化 ---------- */
 async function init(){
  try{
   const {data,error}=await supabaseClient.from('entries').select('*').order('created_at',{ascending:false});
   if(error)throw error;
-  if(data.length){
-   entries=data.map(normalize);persist();setSync(`雲端同步完成 · ${entries.length} 個收藏`);
+  const catRow=data.find(r=>String(r.id)===CATS_ID);
+  const cloud=data.filter(r=>String(r.id)!==CATS_ID);
+  let dirty=!catRow;
+  if(catRow){
+   try{const v=JSON.parse(catRow.description);if(Array.isArray(v)&&v.length)catList=v.map(String);else dirty=true}catch(e){dirty=true}
+  }
+  if(cloud.length){
+   entries=cloud.map(normalize);persist();setSync(`雲端同步完成 · ${entries.length} 個收藏`);
   }else{
    const saved=localEntries();
    if(saved&&saved.length){
     const migrate=confirm(`雲端目前沒有收藏。偵測到這台裝置有 ${saved.length} 筆舊資料，要先上傳到雲端嗎？\n\n選「確定」會上傳；選「取消」則保持雲端空白，你可以稍後用「匯入資料」載入 JSON 備份。`);
-    if(migrate){const rows=saved.map(normalize);const {error:upErr}=await supabaseClient.from('entries').upsert(rows,{onConflict:'id'});if(upErr)throw upErr;entries=rows;persist();setSync(`已將 ${entries.length} 筆舊資料上傳至雲端`)}
+    if(migrate){const rows=saved.filter(x=>String(x.id)!==CATS_ID).map(normalize);const {error:upErr}=await supabaseClient.from('entries').upsert(rows,{onConflict:'id'});if(upErr)throw upErr;entries=rows;persist();setSync(`已將 ${entries.length} 筆舊資料上傳至雲端`)}
     else{entries=[];persist();setSync('雲端已連線 · 目前沒有收藏')}
    }else{entries=[];persist();setSync('雲端已連線 · 目前沒有收藏')}
   }
+  if(addMissingCats(entries.map(e=>e.category)))dirty=true;
+  if(dirty){try{await saveCategories()}catch(e){console.error('分類設定儲存失敗：',e)}}
   ready=true;render();
- }catch(err){console.error(err);setSync('連線失敗：'+(err.message||'請確認資料表欄位、API 權限與網路'),true);alert('Supabase 連線失敗：\\n'+(err.message||err));}
+ }catch(err){console.error(err);setSync('連線失敗：'+(err.message||'請確認資料表欄位、API 權限與網路'),true);alert('Supabase 連線失敗：\n'+(err.message||err));}
 }
+
+/* ---------- 畫面 ---------- */
 function render(){
- $('categories').innerHTML=cats.map(c=>`<button class="chip ${c===active?'active':''}" onclick="setCategory(this.dataset.category)" data-category="${esc(c)}">${c}</button>`).join('');
- let q=$('search').value.toLowerCase();let list=entries.filter(e=>(active==='全部收藏'||e.category===active)&&[e.name,e.description,e.place,e.category,e.status].join(' ').toLowerCase().includes(q));
+ $('categories').innerHTML=[ALL,...catList].map(c=>`<button class="chip ${c===active?'active':''}" onclick="setCategory(this.dataset.category)" data-category="${esc(c)}">${esc(c)}</button>`).join('')+`<button class="chip manage" onclick="openCats()">＋ 管理分類</button>`;
+ let q=$('search').value.toLowerCase();let list=entries.filter(e=>(active===ALL||e.category===active)&&[e.name,e.description,e.place,e.category,e.status].join(' ').toLowerCase().includes(q));
  $('heading').textContent=active;$('count').textContent=`${list.length} 個收藏`;
  $('grid').innerHTML=list.length?list.map(e=>`<article class="card"><div class="photo">${e.image?`<img src="${esc(e.image)}" onerror="this.style.display='none'">`:`<div class="placeholder">${icon(e.category)}</div>`}<span class="status">${esc(e.status||'想收藏')}</span></div><div class="content"><div class="meta">${esc(e.category)}${e.place?' · '+esc(e.place):''}</div><div class="title">${esc(e.name)}</div><div class="desc">${esc(e.description||'尚未新增備註')}</div><div class="links">${e.source?`<a href="${esc(e.source)}" target="_blank" rel="noopener">原始連結 ↗</a>`:''}${e.map?`<a href="${esc(e.map)}" target="_blank" rel="noopener">Google 地圖 ↗</a>`:''}<a href="#" onclick="editEntry('${esc(e.id)}');return false">編輯</a></div></div></article>`).join(''):'<div class="empty">目前沒有符合的收藏。<br>可以新增一筆，或換個分類／關鍵字搜尋。</div>';
 }
 function setCategory(category){active=category;render()}
 function icon(c){return c.includes('房間')?'⌂':c.includes('寶寶')?'♡':c.includes('北海道')?'❄':c.includes('購物')?'✧':'✿'}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function openForm(){if(!ready){alert('雲端資料尚未載入完成，請稍後再試。');return}$('entryForm').reset();$('entryId').value='';$('formTitle').textContent='新增收藏';$('deleteBtn').style.display='none';$('editor').showModal()}
+function openForm(){if(!ready){alert('雲端資料尚未載入完成，請稍後再試。');return}$('entryForm').reset();fillCategorySelect(active!==ALL?active:'');$('entryId').value='';$('formTitle').textContent='新增收藏';$('deleteBtn').style.display='none';$('editor').showModal()}
 function closeForm(){$('editor').close()}
-function editEntry(id){let e=entries.find(x=>x.id===id);if(!e)return;openForm();$('formTitle').textContent='編輯收藏';$('deleteBtn').style.display='inline-block';for(let k of ['name','category','status','description','place','image','source','map'])$(k).value=e[k]||'';$('entryId').value=id}
+function editEntry(id){let e=entries.find(x=>x.id===id);if(!e)return;openForm();$('formTitle').textContent='編輯收藏';$('deleteBtn').style.display='inline-block';fillCategorySelect(e.category);for(let k of ['name','category','status','description','place','image','source','map'])$(k).value=e[k]||'';$('entryId').value=id}
 async function saveEntry(ev){
  ev.preventDefault();if(!ready)return;
  const btn=$('saveBtn');btn.disabled=true;btn.textContent='儲存中…';
  try{
   const id=$('entryId').value,old=entries.find(x=>x.id===id),now=new Date().toISOString();
   const e={id:id||('e'+Date.now()+Math.random().toString(36).slice(2,7))};
-  for(let k of ['name','category','status','description','place','image','source','map'])e[k]=$(k).value.trim();
+  for(let k of ['name','category','status','place','image','source','map'])e[k]=$(k).value.trim();
+  e.description=$('description').value.trim(); // 保留中間的換行
   e.created_at=old?.created_at||now;e.updated_at=now;
   const {error}=await supabaseClient.from('entries').upsert(e,{onConflict:'id'});if(error)throw error;
   if(id)entries=entries.map(x=>x.id===id?e:x);else entries.unshift(e);
   persist();closeForm();render();setSync(`雲端同步完成 · ${entries.length} 個收藏`);
- }catch(err){console.error(err);alert('儲存失敗：\\n'+err.message);setSync('儲存失敗：'+err.message,true)}
+ }catch(err){console.error(err);alert('儲存失敗：\n'+err.message);setSync('儲存失敗：'+err.message,true)}
  finally{btn.disabled=false;btn.textContent='儲存'}
 }
 async function deleteEntry(){
  let id=$('entryId').value;if(!id)return;if(!confirm('確定刪除這筆收藏？'))return;
  try{const {error}=await supabaseClient.from('entries').delete().eq('id',id);if(error)throw error;entries=entries.filter(x=>x.id!==id);persist();closeForm();render();setSync(`已刪除並同步 · ${entries.length} 個收藏`)}
- catch(err){console.error(err);alert('刪除失敗：\\n'+err.message);setSync('刪除失敗：'+err.message,true)}
+ catch(err){console.error(err);alert('刪除失敗：\n'+err.message);setSync('刪除失敗：'+err.message,true)}
 }
 function exportData(){let blob=new Blob([JSON.stringify(entries,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-life-space-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 async function importData(ev){
@@ -105,12 +231,16 @@ async function importData(ev){
  let r=new FileReader();r.onload=async()=>{
   try{
    let data=JSON.parse(r.result);if(!Array.isArray(data))throw Error('JSON 格式不是陣列');
+   data=data.filter(x=>String(x.id)!==CATS_ID);
    if(!confirm(`即將匯入 ${data.length} 筆資料。這會以備份內容取代雲端目前的收藏，確定繼續嗎？`))return;
    const rows=data.map(normalize);
    const {error:delErr}=await supabaseClient.from('entries').delete().neq('id','');
    if(delErr)throw delErr;
    if(rows.length){const {error:upErr}=await supabaseClient.from('entries').upsert(rows,{onConflict:'id'});if(upErr)throw upErr}
-   entries=rows;persist();render();setSync(`匯入完成 · ${entries.length} 筆已同步至雲端`);
+   entries=rows;persist();
+   addMissingCats(rows.map(x=>x.category));
+   try{await saveCategories()}catch(e){console.error('分類設定儲存失敗：',e)} // 上面的清空動作也刪掉了分類設定，這裡重新寫回
+   render();setSync(`匯入完成 · ${entries.length} 筆已同步至雲端`);
   }catch(e){alert('匯入失敗：'+(e.message||'請選擇先前匯出的 JSON 備份。'));setSync('匯入失敗：'+e.message,true)}
   finally{ev.target.value=''}
  };r.readAsText(f)
