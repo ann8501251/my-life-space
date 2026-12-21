@@ -57,6 +57,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 28px));
 .hint{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.6}.catrow{display:flex;justify-content:space-between;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px}.catrow small{color:var(--muted);margin-left:6px}.catrow .btn{padding:6px 10px}.catrow .btn:disabled{opacity:.3;cursor:default}.catrow .name{flex:1 1 110px;min-width:0;overflow-wrap:anywhere}.catrow .rowbtns{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap}.catrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;font-size:13px}.catadd{display:flex;gap:8px;margin-top:16px}.catadd input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-size:13px}
 .stats{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:20px}.stat{display:flex;align-items:baseline;gap:6px;border:0;border-bottom:2px solid transparent;background:none;padding:2px 0;color:var(--ink);cursor:pointer;font:inherit}.stat b{font-size:20px;font-weight:700;line-height:1}.stat span{font-size:12px;color:#77776f}.stat.active{border-bottom-color:#667d69}.stat.active span{color:#4d6350}
 .syncbar{max-width:1120px;margin:0 auto;padding:9px 22px 0;font-size:11px;color:#77796f}.syncdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8b9b88;margin-right:6px}.syncdot.error{background:#bd6b60}
+.sortbtn.on{background:#667d69;color:#fff}.mv{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:8px;pointer-events:none}.mv button{pointer-events:auto;border:0;border-radius:50%;width:34px;height:34px;background:#fffffff0;color:#4d6350;font-size:14px;cursor:pointer;box-shadow:0 2px 8px #0003}.mv button:disabled{opacity:.3;cursor:default}.sorthint{font-size:12px;color:#5f7a63;background:#eff4ed;border:1px solid #cbdac8;border-radius:10px;padding:8px 12px;margin:0 0 12px}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start;flex-direction:column}.intro{align-items:flex-start;flex-direction:column}.search{width:100%}}
 @media(max-width:480px){.stats{gap:8px 16px}.stat b{font-size:17px}.grid{grid-template-columns:1fr 1fr;gap:10px}.content{padding:11px}.title{font-size:14px}.desc{font-size:11px}.brand{font-size:26px}}
@@ -115,6 +116,7 @@ const SEP=/[、，,／/；;]/;       // 舊「地區／標籤」若含這些符�
 let catList=[...DEFAULT_CATS],subs={},stList=['想收藏','準備中','已完成','已購買'],doneSt=['已完成','已購買'];
 let active=ALL,activeSub='',activeSt='',entries=[],ready=false,adding=null;
 let mk='cat',mc='',editingName=null;
+let order=[],sorting=false; // order＝卡片自訂順序（收藏 id 清單），跟分類設定一起存在雲端
 let imgData='',imgBusy=false,imgLoading=null;
 let view='card';try{if(localStorage.getItem('my-life-space-view')==='list')view='list'}catch(e){}
 let prevSt={};try{prevSt=JSON.parse(localStorage.getItem('my-life-space-prevst')||'{}')||{}}catch(e){}
@@ -132,7 +134,7 @@ let saveQ=Promise.resolve();
 function saveCategories(){const run=()=>doSaveCategories();const p=saveQ.then(run,run);saveQ=p.catch(()=>{});return p}
 async function doSaveCategories(){
  const now=new Date().toISOString();
- const row={id:CATS_ID,name:'【分類設定】請勿刪除',category:FALLBACK,status:'想收藏',description:JSON.stringify({cats:catList,subs,statuses:stList,done:doneSt}),place:'',image:'',source:'',map:'',created_at:now,updated_at:now};
+ const row={id:CATS_ID,name:'【分類設定】請勿刪除',category:FALLBACK,status:'想收藏',description:JSON.stringify({cats:catList,subs,statuses:stList,done:doneSt,order}),place:'',image:'',source:'',map:'',created_at:now,updated_at:now};
  const {error}=await supabaseClient.from('entries').upsert(row,{onConflict:'id'});
  if(error)throw error;
 }
@@ -268,6 +270,7 @@ async function init(){
      else if(v.subs&&typeof v.subs==='object')for(const c in v.subs)subs[c]=(v.subs[c]||[]).map(String);
      if(Array.isArray(v.statuses)&&v.statuses.length)stList=v.statuses.map(String);else dirty=true;
      if(Array.isArray(v.done))doneSt=v.done.map(String);else dirty=true;
+     if(Array.isArray(v.order))order=v.order.map(String);
     }else dirty=true;
    }catch(e){dirty=true}
   }
@@ -334,8 +337,8 @@ function renderFilters(){
  $('subcats').innerHTML=(active===ALL?'<span class="hintline">先選一個大分類，就能看到、新增它的子分類</span>':chip('sub','','所有分類',sel({cat:active,st:aS}).length,!activeSub,false)+(subs[active]||[]).map(x=>chip('sub',x,x,sel({cat:active,sub:x,st:aS}).length,activeSub===x,true)).join('')+tail('sub'));
  $('statuses').innerHTML=chip('st','','所有進度',sel({cat:active,sub:activeSub}).length,!aS,false)+stList.map(s=>chip('st',s,s,sel({cat:active,sub:activeSub,st:s}).length,aS===s,true)).join('')+tail('st');
 }
-function cardHtml(e){
- return `<article class="card" style="${stc(e.status||'想收藏')}"><div class="photo">${e.image?`<img src="${esc(e.image)}" loading="lazy" onerror="this.style.display='none'">`:`<div class="placeholder">${icon(e.category)}</div>`}<span class="status"><i></i>${esc(e.status||'想收藏')}</span></div><div class="content"><div class="meta"><span class="mc">${esc(e.category)}</span>${e.place?' · <span class="ms">'+esc(e.place)+'</span>':''}</div><div class="title">${esc(e.name)}</div><div class="desc">${esc(e.description||'尚未新增備註')}</div><div class="links">${e.source?`<a class="lbtn" href="${esc(e.source)}" target="_blank" rel="noopener">原始連結 ↗</a>`:''}${e.map?`<a class="lbtn map" href="${esc(e.map)}" target="_blank" rel="noopener">Google 地圖 ↗</a>`:''}<button type="button" class="lbtn edit" onclick="editEntry('${esc(e.id)}')">✎ 編輯</button></div></div></article>`;
+function cardHtml(e,i,n){
+ return `<article class="card" style="${stc(e.status||'想收藏')}"><div class="photo">${e.image?`<img src="${esc(e.image)}" loading="lazy" onerror="this.style.display='none'">`:`<div class="placeholder">${icon(e.category)}</div>`}<span class="status"><i></i>${esc(e.status||'想收藏')}</span>${sorting?`<div class="mv"><button type="button" onclick="moveEntry('${esc(e.id)}',-1)" ${i?'':'disabled'} aria-label="往前">◀</button><button type="button" onclick="moveEntry('${esc(e.id)}',1)" ${i<n-1?'':'disabled'} aria-label="往後">▶</button></div>`:''}</div><div class="content"><div class="meta"><span class="mc">${esc(e.category)}</span>${e.place?' · <span class="ms">'+esc(e.place)+'</span>':''}</div><div class="title">${esc(e.name)}</div><div class="desc">${esc(e.description||'尚未新增備註')}</div><div class="links">${e.source?`<a class="lbtn" href="${esc(e.source)}" target="_blank" rel="noopener">原始連結 ↗</a>`:''}${e.map?`<a class="lbtn map" href="${esc(e.map)}" target="_blank" rel="noopener">Google 地圖 ↗</a>`:''}<button type="button" class="lbtn edit" onclick="editEntry('${esc(e.id)}')">✎ 編輯</button></div></div></article>`;
 }
 function rowHtml(e){
  const dn=isDone(e.status),id=esc(e.id);
@@ -345,15 +348,30 @@ function listHtml(list){
  const todo=list.filter(e=>!isDone(e.status)),done=list.filter(e=>isDone(e.status));
  return todo.map(rowHtml).join('')+(done.length?`<div class="lsep">已完成 · ${done.length}</div>`+done.map(rowHtml).join(''):'');
 }
+function curList(){
+ const q=$('search').value.toLowerCase(),rank=new Map(order.map((id,i)=>[id,i])),r=e=>rank.has(e.id)?rank.get(e.id):-1; // 還沒排過的（新增的）放最前面
+ return sel({cat:active,sub:activeSub,st:activeSt}).filter(e=>[e.name,e.description,e.place,e.category,e.status].join(' ').toLowerCase().includes(q)).sort((a,b)=>r(a)-r(b));
+}
+async function toggleSort(){sorting=!sorting;renderItems()}
+async function moveEntry(id,d){
+ const L=curList().map(e=>e.id),i=L.indexOf(id),j=i+d;if(i<0||j<0||j>=L.length)return;
+ [L[i],L[j]]=[L[j],L[i]];
+ const rank=new Map(order.map((x,k)=>[x,k])),r=x=>rank.has(x)?rank.get(x):-1;
+ const full=entries.map(e=>e.id).sort((a,b)=>r(a)-r(b)),set=new Set(L),slots=[];
+ full.forEach((x,k)=>{if(set.has(x))slots.push(k)});
+ slots.forEach((k,n)=>{full[k]=L[n]});
+ const old=order;order=full;renderItems();
+ try{await saveCategories()}catch(err){order=old;renderItems();console.error(err);alert('排序儲存失敗：\n'+(err.message||err))}
+}
 function renderItems(){
- const aS=activeSt,q=$('search').value.toLowerCase();
- const list=sel({cat:active,sub:activeSub,st:aS}).filter(e=>[e.name,e.description,e.place,e.category,e.status].join(' ').toLowerCase().includes(q));
+ const aS=activeSt;
+ const list=curList();
  $('heading').textContent=[active,activeSub,aS].filter(Boolean).join(' · ');
  $('count').textContent=`${list.length} 個收藏`+(view==='list'?`・已完成 ${list.filter(e=>isDone(e.status)).length}`:'');
- $('vtog').innerHTML=`<button type="button" class="${view==='card'?'on':''}" onclick="setView('card')">▦ 卡片</button><button type="button" class="${view==='list'?'on':''}" onclick="setView('list')">☰ 清單</button>`;
+ $('vtog').innerHTML=(view==='card'?`<button type="button" class="sortbtn ${sorting?'on':''}" onclick="toggleSort()">${sorting?'✓ 完成排序':'⇅ 排序'}</button>`:'')+`<button type="button" class="${view==='card'?'on':''}" onclick="setView('card')">▦ 卡片</button><button type="button" class="${view==='list'?'on':''}" onclick="setView('list')">☰ 清單</button>`;
  $('grid').className=view==='list'?'lst':'grid';
  const empty='<div class="empty">目前沒有符合的收藏。<br>可以新增一筆，或換個分類／進度／關鍵字搜尋。</div>';
- $('grid').innerHTML=!list.length?empty:view==='list'?listHtml(list):list.map(cardHtml).join('');
+ $('grid').innerHTML=!list.length?empty:view==='list'?listHtml(list):(sorting?'<div class="sorthint" style="grid-column:1/-1">排序模式：按卡片上的 ◀ ▶ 調整順序（只會在目前篩選的卡片之間移動）。排完按右上角「完成排序」。</div>':'')+list.map((e,i)=>cardHtml(e,i,list.length)).join('');
 }
 function render(){renderStats();renderFilters();renderItems()}
 function setView(v){view=v;try{localStorage.setItem('my-life-space-view',v)}catch(e){}renderItems()}
@@ -451,7 +469,7 @@ async function deleteEntry(){
 /* ---------- 備份（含分類／子分類／進度設定） ---------- */
 async function exportData(){
  if(imgLoading)await imgLoading; // 等圖片都載入完，備份才完整
- const payload={app:'my-life-space',version:2,exported_at:new Date().toISOString(),settings:{cats:catList,subs,statuses:stList,done:doneSt},entries:entries.map(stripFlags)};
+ const payload={app:'my-life-space',version:2,exported_at:new Date().toISOString(),settings:{cats:catList,subs,statuses:stList,done:doneSt,order},entries:entries.map(stripFlags)};
  let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-life-space-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 async function importData(ev){
@@ -475,6 +493,7 @@ async function importData(ev){
     subs={};if(settings.subs&&typeof settings.subs==='object'&&!Array.isArray(settings.subs))for(const c in settings.subs)subs[c]=(settings.subs[c]||[]).map(String);
     if(Array.isArray(settings.statuses)&&settings.statuses.length)stList=settings.statuses.map(String);
     if(Array.isArray(settings.done))doneSt=settings.done.map(String);
+    if(Array.isArray(settings.order))order=settings.order.map(String);
    }
    entries=rows;persist();reconcile();
    try{await saveCategories()}catch(e){console.error('分類設定儲存失敗：',e)}
