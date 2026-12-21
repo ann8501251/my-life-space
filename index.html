@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Life Space｜生活收藏</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lxgw-wenkai-tc@5.3.0/400.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC&display=swap">
 <style>
 :root{--ink:#34332f;--muted:#89877f;--paper:#faf9f6;--card:#fff;--line:#e9e6df;--accent:#8b9b88;--soft:#edf1eb;--sand:#f1ece4}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif}
@@ -21,15 +24,40 @@ main{max-width:1120px;margin:auto;padding:24px 22px 60px}.intro{display:flex;jus
 button.chip2.add{border-style:dashed;background:transparent;padding:7px 11px;cursor:pointer;font:inherit;font-size:12px}button.chip2.add:hover{background:#fff}
 .chip2.addbox input{border:0;outline:0;padding:6px 4px 6px 12px;width:110px;font:inherit;font-size:12px;background:transparent;color:var(--ink)}
 .mc{color:#5f7a63}.ms{color:#5a7b91}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:16px 0 14px}.sectionhead h2{font-size:15px;margin:0;font-weight:600}.count{font-size:12px;color:var(--muted)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:16px 0 14px;gap:12px;flex-wrap:wrap}.sectionhead h2{font-size:15px;margin:0;font-weight:600}.count{font-size:12px;color:var(--muted)}
+.shr{display:flex;align-items:center;gap:12px}.vtog{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.vtog button{border:0;background:none;padding:6px 11px;font:inherit;font-size:12px;color:var(--muted);cursor:pointer}.vtog button.on{background:#667d69;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--sd,var(--line));border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #34332f08;display:flex;flex-direction:column;min-width:0}.photo{height:165px;background:linear-gradient(135deg,#e9e7df,#f4f2ec);position:relative;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.placeholder{height:100%;display:grid;place-items:center;font-size:34px;color:#a6a69a}.status{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:5px;background:var(--sb,#fff);color:var(--sc,#777);border:1px solid var(--sd,var(--line));padding:4px 10px 4px 8px;border-radius:20px;font-size:10px}.status i{width:6px;height:6px;border-radius:50%;background:var(--sc,#777)}.chip2 .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c);margin-right:6px}.chip2.active .dot{background:#fff}.content{padding:14px 15px 15px;display:flex;flex-direction:column;gap:8px;flex:1}.meta{font-size:10px;letter-spacing:.5px}.title{font-size:16px;font-weight:600}
 .desc{font-size:12px;color:#77766f;line-height:1.4;min-height:34px;white-space:pre-line;overflow-wrap:anywhere}
 .links{display:flex;gap:7px;margin-top:auto;padding-top:9px;flex-wrap:wrap;align-items:center}.lbtn{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;border:1px solid #cdd7ca;background:#f3f6f1;color:#4f664f;font:inherit;font-size:11px;line-height:1;text-decoration:none;cursor:pointer}.lbtn:hover{background:#e6ede3}.lbtn.map{background:#667d69;border-color:#667d69;color:#fff}.lbtn.edit{margin-left:auto;background:#fff;border-color:var(--line);color:#77766f}.empty{padding:50px 15px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
+/* 清單檢視：手寫筆記本風格（米色紙、藍色橫線、粉紅邊線、手畫的方框與打勾、紅筆劃線） */
+.lst{--ink2:#3d372e;--pencil:#8d8576;--rule:#d5e2ec;--margin:#f0b9b4;--tick:#4f7a58;--strike:#b5655c;
+ position:relative;background:#fffdf6;border:1px solid #e9e1cd;border-radius:6px 16px 8px 14px;box-shadow:0 1px 0 #f1e9d6,0 8px 22px #3d372e12;overflow:hidden;
+ font-family:"LXGW WenKai TC","LXGW WenKai Mono TC","Kaiti TC","BiauKai","DFKai-SB","STKaiti","KaiTi",cursive,serif;color:var(--ink2)}
+.lst::before{content:"";position:absolute;top:0;bottom:0;left:47px;border-left:1.5px solid var(--margin);opacity:.85;pointer-events:none}
+.li{position:relative;display:flex;gap:18px;align-items:flex-start;padding:13px 16px 12px 13px;border-bottom:1.5px solid var(--rule)}.li:last-child{border-bottom:0}
+.ck{flex:none;width:26px;height:26px;margin-top:2px;padding:0;border:2px solid #4a443a;border-radius:4px 7px 5px 8px/7px 4px 8px 5px;background:transparent;display:grid;place-items:center;cursor:pointer;transform:rotate(-2deg);color:var(--tick)}
+.ck svg{width:30px;height:30px;overflow:visible;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;transform:translate(2px,-3px)}
+.ck svg{opacity:0}.li.done .ck svg{stroke-dashoffset:0;opacity:1}.ck:hover{border-color:var(--tick)}.ck:focus-visible{outline:2px dashed var(--tick);outline-offset:3px}
+.lbody{flex:1;min-width:0}
+.lt{font-size:18px;font-weight:400;line-height:1.5;cursor:pointer;overflow-wrap:anywhere;transform-origin:left center}
+.li:nth-child(3n+1) .lt{transform:rotate(-.35deg)}.li:nth-child(3n+2) .lt{transform:rotate(.25deg)}
+.lt span{background-image:linear-gradient(transparent 52%,var(--strike) 52%,var(--strike) 57%,transparent 57%);background-repeat:no-repeat;background-size:0 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.li.done .lt span{background-size:100% 100%}.li.done .lt{color:var(--pencil)}
+.lm{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:13px;margin-top:2px}
+.ld{font-size:15px;color:var(--pencil);line-height:1.55;margin-top:3px;white-space:pre-line;overflow-wrap:anywhere}
+.pill{display:inline-flex;align-items:center;background:var(--sb,#fff);color:var(--sc,#777);border:1.5px solid var(--sd,var(--line));padding:0 9px;border-radius:10px 7px 11px 8px;font-size:12px;transform:rotate(-1.5deg)}
+.li.done .lm,.li.done .ld{opacity:.55}
+.li .links{padding-top:8px}
+.lst .lbtn{font-family:inherit;font-size:12px;background:transparent;border:1.5px solid #cfc6b0;color:#5a5448;border-radius:9px 13px 10px 12px;padding:5px 11px}.lst .lbtn:hover{background:#f6f0e0}
+.lst .lbtn.map{background:#667d69;border-color:#667d69;color:#fff}.lst .lbtn.map:hover{background:#586f5b}
+.lsep{padding:10px 16px 6px 62px;font-size:14px;color:var(--pencil);border-bottom:1.5px dashed #d8cfba}
+.lst .empty{background:transparent;border:0;font-size:15px}
+@media(max-width:480px){.lst::before{left:41px}.li{gap:14px;padding:12px 12px 11px 11px}.lt{font-size:17px}.ld{font-size:14px}.lsep{padding-left:52px}}
 footer{text-align:center;color:#aaa69d;font-size:11px;padding:30px}
 dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 28px));box-shadow:0 20px 80px #0003}dialog::backdrop{background:#25251f66}.modal{padding:22px}.modal h3{margin:0 0 16px}.field{display:flex;flex-direction:column;gap:5px;margin:11px 0}.field label{font-size:11px;color:#777}.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-size:13px;background:#fff}.field textarea{min-height:90px;resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modalfoot{display:flex;justify-content:space-between;margin-top:18px}
 .mtabs{display:flex;gap:6px;margin-bottom:12px}
 .imgrow{display:flex;gap:8px}.imgrow #image{flex:1;min-width:0}.imgrow .btn{white-space:nowrap}.prev{display:none;align-items:center;gap:10px;margin-top:6px}.prev img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
-.hint{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.6}.catrow{display:flex;justify-content:space-between;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px}.catrow small{color:var(--muted);margin-left:6px}.catrow .btn{padding:6px 10px}.catrow .btn:disabled{opacity:.3;cursor:default}.catrow .name{flex:1 1 110px;min-width:0;overflow-wrap:anywhere}.catrow .rowbtns{display:flex;gap:6px;flex-shrink:0}.catrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;font-size:13px}.catadd{display:flex;gap:8px;margin-top:16px}.catadd input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-size:13px}
+.hint{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.6}.catrow{display:flex;justify-content:space-between;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px}.catrow small{color:var(--muted);margin-left:6px}.catrow .btn{padding:6px 10px}.catrow .btn:disabled{opacity:.3;cursor:default}.catrow .name{flex:1 1 110px;min-width:0;overflow-wrap:anywhere}.catrow .rowbtns{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap}.catrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font:inherit;font-size:13px}.catadd{display:flex;gap:8px;margin-top:16px}.catadd input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit;font-size:13px}
 .stats{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:20px}.stat{display:flex;align-items:baseline;gap:6px;border:0;border-bottom:2px solid transparent;background:none;padding:2px 0;color:var(--ink);cursor:pointer;font:inherit}.stat b{font-size:20px;font-weight:700;line-height:1}.stat span{font-size:12px;color:#77776f}.stat.active{border-bottom-color:#667d69}.stat.active span{color:#4d6350}
 .syncbar{max-width:1120px;margin:0 auto;padding:9px 22px 0;font-size:11px;color:#77796f}.syncdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8b9b88;margin-right:6px}.syncdot.error{background:#bd6b60}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:135px}.top{align-items:flex-start;flex-direction:column}.intro{align-items:flex-start;flex-direction:column}.search{width:100%}}
@@ -44,7 +72,7 @@ dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 28px));
 <div class="crow row-cat" id="categories"></div>
 <div class="crow row-sub" id="subcats"></div>
 <div class="crow row-st" id="statuses"></div>
-<div class="sectionhead"><h2 id="heading">全部收藏</h2><span class="count" id="count"></span></div>
+<div class="sectionhead"><h2 id="heading">全部收藏</h2><div class="shr"><span class="count" id="count"></span><div class="vtog" id="vtog"></div></div></div>
 <div class="grid" id="grid"></div>
 </main><footer>MY LIFE SPACE · 把生活裡想做的事，慢慢變成喜歡的樣子。</footer>
 
@@ -81,32 +109,49 @@ const ALL='全部收藏';
 const FALLBACK='其他收藏'; // 刪除大分類時，裡面的收藏會移到這裡；這個分類不能刪除
 const DEFAULT_CATS=['娘家房間佈置','寶寶準備','北海道旅遊','居家生活','購物採買','其他收藏'];
 const CATS_ID='__categories__'; // 分類設定存在 entries 表的一筆特殊資料
-// catList＝大分類；subs＝{大分類:[子分類…]}（子分類跟著大分類）；stList＝進度選項（全部共用）
-let catList=[...DEFAULT_CATS],subs={},stList=['想收藏','準備中','已完成','已購買'];
+const BUCKET='images';          // Supabase Storage 的儲存空間名稱（沒建立也能用，會自動改存在資料庫）
+const MAXPX=720,QUAL=0.78;      // 上傳圖片的最長邊與品質（越小載入越快）
+const COLS='id,name,category,status,description,place,source,map,created_at,updated_at'; // 第一階段載入：不含圖片
+const SEP=/[、，,／/；;]/;       // 舊「地區／標籤」若含這些符號，視為多個標籤合在一起，不自動變成子分類
+// catList＝大分類；subs＝{大分類:[子分類…]}（子分類跟著大分類）；stList＝進度選項（全部共用）；doneSt＝哪些進度算「完成」
+let catList=[...DEFAULT_CATS],subs={},stList=['想收藏','準備中','已完成','已購買'],doneSt=['已完成','已購買'];
 let active=ALL,activeSub='',activeSt='',entries=[],ready=false,adding=null;
 let mk='cat',mc='',editingName=null;
+let imgData='',imgBusy=false,imgLoading=null;
+let view='card';try{if(localStorage.getItem('my-life-space-view')==='list')view='list'}catch(e){}
+let prevSt={};try{prevSt=JSON.parse(localStorage.getItem('my-life-space-prevst')||'{}')||{}}catch(e){}
 const $=id=>document.getElementById(id);
 function setSync(message,isError=false){$('syncbar').innerHTML=`<span class="syncdot ${isError?'error':''}"></span>${esc(message)}`}
 function localEntries(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');return Array.isArray(v)?v:null}catch{return null}}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(entries))}catch(e){}} // 圖片較大時本機快取可能放不下，略過即可，資料以雲端為準
-function normalize(e){const now=new Date().toISOString();return {id:String(e.id||('e'+Date.now()+Math.random().toString(36).slice(2,7))),name:e.name||'',category:e.category||FALLBACK,status:e.status||'想收藏',description:e.description||'',place:e.place||'',image:e.image||'',source:e.source||'',map:e.map||'',created_at:e.created_at||now,updated_at:e.updated_at||now}}
+function normalize(e){const now=new Date().toISOString();return {id:String(e.id||('e'+Date.now()+Math.random().toString(36).slice(2,7))),name:e.name||'',category:e.category||FALLBACK,status:e.status||'想收藏',description:e.description||'',place:e.place||'',image:e.image||'',imgLoaded:e.image!==undefined,source:e.source||'',map:e.map||'',created_at:e.created_at||now,updated_at:e.updated_at||now}}
+const stripFlags=({imgLoaded,...r})=>r; // imgLoaded 只是畫面用的標記，不寫進資料庫
+async function upsertRows(rows){for(let i=0;i<rows.length;i+=15){const {error}=await supabaseClient.from('entries').upsert(rows.slice(i,i+15).map(stripFlags),{onConflict:'id'});if(error)throw error}}
+const isDone=s=>doneSt.includes(s);
 
 /* ---------- 分類／子分類／進度（共用邏輯） ---------- */
 let saveQ=Promise.resolve();
 function saveCategories(){const run=()=>doSaveCategories();const p=saveQ.then(run,run);saveQ=p.catch(()=>{});return p}
 async function doSaveCategories(){
  const now=new Date().toISOString();
- const row={id:CATS_ID,name:'【分類設定】請勿刪除',category:FALLBACK,status:'想收藏',description:JSON.stringify({cats:catList,subs,statuses:stList}),place:'',image:'',source:'',map:'',created_at:now,updated_at:now};
+ const row={id:CATS_ID,name:'【分類設定】請勿刪除',category:FALLBACK,status:'想收藏',description:JSON.stringify({cats:catList,subs,statuses:stList,done:doneSt}),place:'',image:'',source:'',map:'',created_at:now,updated_at:now};
  const {error}=await supabaseClient.from('entries').upsert(row,{onConflict:'id'});
  if(error)throw error;
 }
 function reconcile(legacy=[]){ // 收藏用到、但清單裡沒有的分類／子分類／進度自動補上
- const b=JSON.stringify([catList,subs,stList]);
+ const b=JSON.stringify([catList,subs,stList,doneSt]);
  for(const n of [FALLBACK,...entries.map(e=>e.category)])if(n&&n!==ALL&&!catList.includes(n))catList.push(n);
  for(const c of catList)subs[c]=subs[c]||[];
- for(const x of legacy)for(const c of catList)if(entries.some(e=>e.category===c&&e.place===x)&&!subs[c].includes(x))subs[c].push(x);
- for(const e of entries){if(e.place&&!subs[e.category].includes(e.place))subs[e.category].push(e.place);if(e.status&&!stList.includes(e.status))stList.push(e.status)}
- return b!==JSON.stringify([catList,subs,stList]);
+ for(const x of legacy){ // 舊版「全部共用」的子分類：有收藏在用就放進那個大分類；完全沒人用的也先保留（放到每個大分類），不要弄丟
+  const users=catList.filter(c=>entries.some(e=>e.category===c&&e.place===x));
+  for(const c of (users.length?users:catList))if(!subs[c].includes(x))subs[c].push(x);
+ }
+ for(const e of entries){
+  if(e.place&&!SEP.test(e.place)&&!subs[e.category].includes(e.place))subs[e.category].push(e.place); // 含頓號／逗號的舊標籤不自動加入，到「管理子分類」裡自己決定
+  if(e.status&&!stList.includes(e.status))stList.push(e.status);
+ }
+ doneSt=doneSt.filter(x=>stList.includes(x));
+ return b!==JSON.stringify([catList,subs,stList,doneSt]);
 }
 const listOf=(k,ctx)=>k==='cat'?catList:k==='st'?stList:(subs[ctx]=subs[ctx]||[]);
 const flt=(k,n,ctx)=>k==='cat'?{category:n}:k==='sub'?{category:ctx,place:n}:{status:n};
@@ -116,7 +161,7 @@ const sel=o=>entries.filter(e=>(!o.cat||o.cat===ALL||e.category===o.cat)&&(!o.su
 async function dbUp(f,p){let q=supabaseClient.from('entries').update({...p,updated_at:new Date().toISOString()});for(const k in f)q=q.eq(k,f[k]);const {error}=await q;if(error)throw error}
 function patchLocal(f,p){entries=entries.map(e=>mt(f)(e)?{...e,...p}:e);persist()}
 async function listOp(kind,op,name,arg,ctx){ // op: add / move / del / ren
- const s=JSON.stringify({catList,subs,stList}),sa=[active,activeSub,activeSt],L=listOf(kind,ctx),f=flt(kind,name,ctx);
+ const s=JSON.stringify({catList,subs,stList,doneSt}),sa=[active,activeSub,activeSt],L=listOf(kind,ctx),f=flt(kind,name,ctx);
  try{
   if(op==='add'){
    if(!name)return false;
@@ -135,7 +180,7 @@ async function listOp(kind,op,name,arg,ctx){ // op: add / move / del / ren
    L.splice(L.indexOf(name),1);
    if(kind==='cat'){delete subs[name];if(active===name){active=ALL;activeSub=''}}
    if(kind==='sub'&&activeSub===name)activeSub='';
-   if(kind==='st'&&activeSt===name)activeSt='';
+   if(kind==='st'){doneSt=doneSt.filter(x=>x!==name);if(activeSt===name)activeSt=''}
   }else if(op==='ren'){
    if(!arg||arg===name)return false;
    if(arg===ALL||L.includes(arg)){alert('已經有這個名稱了。');return false}
@@ -144,10 +189,10 @@ async function listOp(kind,op,name,arg,ctx){ // op: add / move / del / ren
    L[L.indexOf(name)]=arg;
    if(kind==='cat'){subs[arg]=subs[name]||[];delete subs[name];if(active===name)active=arg}
    if(kind==='sub'&&activeSub===name)activeSub=arg;
-   if(kind==='st'&&activeSt===name)activeSt=arg;
+   if(kind==='st'){doneSt=doneSt.map(x=>x===name?arg:x);if(activeSt===name)activeSt=arg}
   }
   await saveCategories();return true;
- }catch(err){({catList,subs,stList}=JSON.parse(s));[active,activeSub,activeSt]=sa;console.error(err);alert('操作失敗：\n'+(err.message||err));return false}
+ }catch(err){({catList,subs,stList,doneSt}=JSON.parse(s));[active,activeSub,activeSt]=sa;console.error(err);alert('操作失敗：\n'+(err.message||err));return false}
 }
 function fillCategorySelect(cur){
  const n=[...catList];if(cur&&!n.includes(cur))n.push(cur);
@@ -168,29 +213,49 @@ function closeMgr(){editingName=null;$('catEditor').close();render()}
 function setMk(k){mk=k;editingName=null;renderMgr()}
 function renderMgr(){
  const T={cat:'大分類',sub:'子分類',st:'進度'};
- const H={cat:'用 ▲▼ 調整順序。刪除大分類時，裡面的收藏會移到「其他收藏」。',sub:'子分類屬於上面選的大分類，每個大分類各自獨立。刪除只會清掉收藏上的子分類，收藏不會被刪掉。',st:'進度（想收藏、準備中…）所有分類共用。刪除時，該進度的收藏會改成剩下的第一個進度。'};
+ const H={cat:'用 ▲▼ 調整順序。刪除大分類時，裡面的收藏會移到「其他收藏」。',sub:'子分類屬於上面選的大分類，每個大分類各自獨立。刪除只會清掉收藏上的子分類，收藏不會被刪掉。',st:'進度（想收藏、準備中…）所有分類共用。標示「✓ 算完成」的進度，在清單檢視裡會顯示成打勾＋刪除線。刪除進度時，該進度的收藏會改成剩下的第一個進度。'};
  $('mtabs').innerHTML=Object.keys(T).map(k=>`<button type="button" class="btn ${k===mk?'primary':''}" onclick="setMk('${k}')">${T[k]}</button>`).join('');
  $('catTitle').textContent='管理'+T[mk];$('catHint').textContent=H[mk];
  $('newCat').placeholder='新'+T[mk]+'名稱';
  $('ctxWrap').style.display=mk==='sub'?'flex':'none';
  if(mk==='sub')$('ctxSel').innerHTML=catList.map(c=>`<option value="${esc(c)}" ${c===mc?'selected':''}>${esc(c)}</option>`).join('');
  const L=listOf(mk,mc);
- $('catList').innerHTML=L.length?L.map((name,i)=>{
+ let html=L.length?L.map((name,i)=>{
   if(name===editingName)return `<div class="catrow"><input id="renameInput" maxlength="20" value="${esc(name)}" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmRename()}"><div class="rowbtns"><button type="button" class="btn primary" onclick="confirmRename()">儲存</button><button type="button" class="btn" onclick="editingName=null;renderMgr()">取消</button></div></div>`;
   const d=`data-name="${esc(name)}"`,lock=mk==='cat'&&name===FALLBACK;
-  return `<div class="catrow"><span class="name">${esc(name)}<small>${cnt(mk,name,mc)} 個收藏</small></span><div class="rowbtns"><button type="button" class="btn" ${d} onclick="mgrMove(this.dataset.name,-1)" ${i?'':'disabled'}>▲</button><button type="button" class="btn" ${d} onclick="mgrMove(this.dataset.name,1)" ${i<L.length-1?'':'disabled'}>▼</button>${lock?'':`<button type="button" class="btn" ${d} onclick="editingName=this.dataset.name;renderMgr()">改名</button><button type="button" class="btn" ${d} onclick="mgrDel(this.dataset.name)">刪除</button>`}</div></div>`;
+  const dn=mk==='st'?`<button type="button" class="btn ${doneSt.includes(name)?'primary':''}" ${d} onclick="mgrDone(this.dataset.name)">${doneSt.includes(name)?'✓ 算完成':'算完成'}</button>`:'';
+  return `<div class="catrow"><span class="name">${esc(name)}<small>${cnt(mk,name,mc)} 個收藏</small></span><div class="rowbtns"><button type="button" class="btn" ${d} onclick="mgrMove(this.dataset.name,-1)" ${i?'':'disabled'}>▲</button><button type="button" class="btn" ${d} onclick="mgrMove(this.dataset.name,1)" ${i<L.length-1?'':'disabled'}>▼</button>${dn}${lock?'':`<button type="button" class="btn" ${d} onclick="editingName=this.dataset.name;renderMgr()">改名</button><button type="button" class="btn" ${d} onclick="mgrDel(this.dataset.name)">刪除</button>`}</div></div>`;
  }).join(''):'<p class="hint">還沒有項目，可以在下面新增。</p>';
+ if(mk==='sub'){ // 收藏上有、但不在子分類清單裡的舊標籤：讓你自己決定要加入或清除
+  const m=new Map();
+  for(const e of entries)if(e.category===mc&&e.place&&!(subs[mc]||[]).includes(e.place))m.set(e.place,(m.get(e.place)||0)+1);
+  if(m.size)html+=`<p class="hint" style="margin-top:16px">下面是這個大分類的收藏上、但不在子分類清單裡的舊標籤。可以加入清單，或清除（收藏不會被刪掉）：</p>`+[...m].map(([n,c])=>`<div class="catrow"><span class="name">${esc(n)}<small>${c} 個收藏・舊標籤</small></span><div class="rowbtns"><button type="button" class="btn" data-name="${esc(n)}" onclick="orphanAdd(this.dataset.name)">加入</button><button type="button" class="btn" data-name="${esc(n)}" onclick="orphanClear(this.dataset.name)">清除</button></div></div>`).join('');
+ }
+ $('catList').innerHTML=html;
  if(editingName){const el=$('renameInput');if(el){el.focus();el.select()}}
 }
 async function mgrAdd(){const v=$('newCat').value.trim();if(!v)return;const b=$('addCatBtn');b.disabled=true;if(await listOp(mk,'add',v,0,mc))$('newCat').value='';b.disabled=false;renderMgr();render()}
 async function mgrMove(n,d){await listOp(mk,'move',n,d,mc);renderMgr();render()}
 async function mgrDel(n){await listOp(mk,'del',n,0,mc);renderMgr();render()}
 async function confirmRename(){const el=$('renameInput');if(!el)return;const v=el.value.trim();if(await listOp(mk,'ren',editingName,v,mc)||!v||v===editingName)editingName=null;renderMgr();render()}
+async function mgrDone(n){
+ const prev=[...doneSt];
+ doneSt=doneSt.includes(n)?doneSt.filter(x=>x!==n):[...doneSt,n];
+ renderMgr();render();
+ try{await saveCategories()}catch(err){doneSt=prev;console.error(err);alert('儲存失敗：\n'+(err.message||err));renderMgr();render()}
+}
+async function orphanAdd(n){await listOp('sub','add',n,0,mc);renderMgr();render()}
+async function orphanClear(n){
+ const c=entries.filter(e=>e.category===mc&&e.place===n).length;
+ if(!confirm(`清除「${n}」這個舊標籤？${c} 個收藏會保留，只是不再有子分類。`))return;
+ try{const f={category:mc,place:n},p={place:''};await dbUp(f,p);patchLocal(f,p)}catch(err){console.error(err);alert('操作失敗：\n'+(err.message||err))}
+ renderMgr();render();
+}
 
 /* ---------- 初始化 ---------- */
 async function init(){
  try{
-  const {data,error}=await supabaseClient.from('entries').select('*').order('created_at',{ascending:false});
+  const {data,error}=await supabaseClient.from('entries').select(COLS).order('created_at',{ascending:false}); // 先不載入圖片，頁面才會很快出現
   if(error)throw error;
   const catRow=data.find(r=>String(r.id)===CATS_ID);
   const cloud=data.filter(r=>String(r.id)!==CATS_ID);
@@ -201,9 +266,10 @@ async function init(){
     if(Array.isArray(v)&&v.length){catList=v.map(String);dirty=true}
     else if(v&&Array.isArray(v.cats)&&v.cats.length){
      catList=v.cats.map(String);
-     if(Array.isArray(v.subs)){legacy=v.subs.map(String);dirty=true} // 舊版：子分類是全部共用的，依收藏使用狀況分配到各大分類
+     if(Array.isArray(v.subs)){legacy=v.subs.map(String);dirty=true} // 舊版：子分類是全部共用的
      else if(v.subs&&typeof v.subs==='object')for(const c in v.subs)subs[c]=(v.subs[c]||[]).map(String);
      if(Array.isArray(v.statuses)&&v.statuses.length)stList=v.statuses.map(String);else dirty=true;
+     if(Array.isArray(v.done))doneSt=v.done.map(String);else dirty=true;
     }else dirty=true;
    }catch(e){dirty=true}
   }
@@ -213,14 +279,33 @@ async function init(){
    const saved=localEntries();
    if(saved&&saved.length){
     const migrate=confirm(`雲端目前沒有收藏。偵測到這台裝置有 ${saved.length} 筆舊資料，要先上傳到雲端嗎？\n\n選「確定」會上傳；選「取消」則保持雲端空白，你可以稍後用「匯入資料」載入 JSON 備份。`);
-    if(migrate){const rows=saved.filter(x=>String(x.id)!==CATS_ID).map(normalize);const {error:upErr}=await supabaseClient.from('entries').upsert(rows,{onConflict:'id'});if(upErr)throw upErr;entries=rows;persist();setSync(`已將 ${entries.length} 筆舊資料上傳至雲端`)}
+    if(migrate){const rows=saved.filter(x=>String(x.id)!==CATS_ID).map(normalize);await upsertRows(rows);entries=rows;persist();setSync(`已將 ${entries.length} 筆舊資料上傳至雲端`)}
     else{entries=[];persist();setSync('雲端已連線 · 目前沒有收藏')}
    }else{entries=[];persist();setSync('雲端已連線 · 目前沒有收藏')}
   }
   if(reconcile(legacy))dirty=true;
   if(dirty){try{await saveCategories()}catch(e){console.error('分類設定儲存失敗：',e)}}
   ready=true;render();
+  loadImages(); // 第二階段：圖片在背景慢慢補上
  }catch(err){console.error(err);setSync('連線失敗：'+(err.message||'請確認資料表欄位、API 權限與網路'),true);alert('Supabase 連線失敗：\n'+(err.message||err));}
+}
+function loadImages(){
+ if(imgLoading)return imgLoading;
+ imgLoading=(async()=>{
+  try{
+   const ids=entries.filter(e=>!e.imgLoaded).map(e=>e.id);
+   for(let i=0;i<ids.length;i+=10){
+    const {data,error}=await supabaseClient.from('entries').select('id,image').in('id',ids.slice(i,i+10));
+    if(error)throw error;
+    const m=new Map(data.map(r=>[String(r.id),r.image||'']));
+    entries=entries.map(e=>(!e.imgLoaded&&m.has(e.id))?{...e,image:m.get(e.id),imgLoaded:true}:e);
+    renderItems();
+   }
+   persist();
+  }catch(err){console.error('圖片載入失敗：',err)}
+  finally{imgLoading=null;renderItems()}
+ })();
+ return imgLoading;
 }
 
 /* ---------- 畫面 ---------- */
@@ -244,35 +329,85 @@ function pick(kind,name){if(kind==='cat'){active=name;activeSub=''}else if(kind=
 function startAdd(kind){adding=kind;render();setTimeout(()=>{const i=$('addIn');if(i)i.focus()},0)}
 async function commitAdd(kind){const v=$('addIn').value.trim();if(!v){adding=null;render();return}if(await listOp(kind,'add',v,0,kind==='sub'?active:''))adding=null;render()}
 async function delChip(kind,name){await listOp(kind,'del',name,0,kind==='sub'?active:'');render()}
-function render(){
- renderStats();
+function renderFilters(){
  const aS=activeSt;
  if(activeSub&&!(subs[active]||[]).includes(activeSub))activeSub='';
  $('categories').innerHTML=chip('cat',ALL,'全部',sel({st:aS}).length,active===ALL,false)+catList.map(c=>chip('cat',c,c,sel({cat:c,st:aS}).length,active===c,c!==FALLBACK)).join('')+tail('cat');
  $('subcats').innerHTML=(active===ALL?'<span class="hintline">先選一個大分類，就能看到、新增它的子分類</span>':chip('sub','','所有分類',sel({cat:active,st:aS}).length,!activeSub,false)+(subs[active]||[]).map(x=>chip('sub',x,x,sel({cat:active,sub:x,st:aS}).length,activeSub===x,true)).join('')+tail('sub'));
  $('statuses').innerHTML=chip('st','','所有進度',sel({cat:active,sub:activeSub}).length,!aS,false)+stList.map(s=>chip('st',s,s,sel({cat:active,sub:activeSub,st:s}).length,aS===s,true)).join('')+tail('st');
- const q=$('search').value.toLowerCase();
+}
+function cardHtml(e){
+ return `<article class="card" style="${stc(e.status||'想收藏')}"><div class="photo">${e.image?`<img src="${esc(e.image)}" loading="lazy" onerror="this.style.display='none'">`:`<div class="placeholder">${icon(e.category)}</div>`}<span class="status"><i></i>${esc(e.status||'想收藏')}</span></div><div class="content"><div class="meta"><span class="mc">${esc(e.category)}</span>${e.place?' · <span class="ms">'+esc(e.place)+'</span>':''}</div><div class="title">${esc(e.name)}</div><div class="desc">${esc(e.description||'尚未新增備註')}</div><div class="links">${e.source?`<a class="lbtn" href="${esc(e.source)}" target="_blank" rel="noopener">原始連結 ↗</a>`:''}${e.map?`<a class="lbtn map" href="${esc(e.map)}" target="_blank" rel="noopener">Google 地圖 ↗</a>`:''}<button type="button" class="lbtn edit" onclick="editEntry('${esc(e.id)}')">✎ 編輯</button></div></div></article>`;
+}
+function rowHtml(e){
+ const dn=isDone(e.status),id=esc(e.id);
+ return `<div class="li ${dn?'done':''}"><button type="button" class="ck" aria-label="${dn?'取消完成':'標記為完成'}" aria-pressed="${dn}" onclick="toggleDone('${id}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="40" d="M4 13c2.5 2 4 4 5.5 6C12 12 16 6 21 3"/></svg></button><div class="lbody"><div class="lt" onclick="editEntry('${id}')"><span>${esc(e.name)}</span></div><div class="lm"><span class="mc">${esc(e.category)}</span>${e.place?'<span class="ms">'+esc(e.place)+'</span>':''}<span class="pill" style="${stc(e.status||'想收藏')}">${esc(e.status||'想收藏')}</span></div>${e.description?`<div class="ld">${esc(e.description)}</div>`:''}<div class="links">${e.source?`<a class="lbtn" href="${esc(e.source)}" target="_blank" rel="noopener">原始連結 ↗</a>`:''}${e.map?`<a class="lbtn map" href="${esc(e.map)}" target="_blank" rel="noopener">Google 地圖 ↗</a>`:''}<button type="button" class="lbtn edit" onclick="editEntry('${id}')">✎ 編輯</button></div></div></div>`;
+}
+function listHtml(list){
+ const todo=list.filter(e=>!isDone(e.status)),done=list.filter(e=>isDone(e.status));
+ return todo.map(rowHtml).join('')+(done.length?`<div class="lsep">已完成 · ${done.length}</div>`+done.map(rowHtml).join(''):'');
+}
+function renderItems(){
+ const aS=activeSt,q=$('search').value.toLowerCase();
  const list=sel({cat:active,sub:activeSub,st:aS}).filter(e=>[e.name,e.description,e.place,e.category,e.status].join(' ').toLowerCase().includes(q));
- $('heading').textContent=[active,activeSub,aS].filter(Boolean).join(' · ');$('count').textContent=`${list.length} 個收藏`;
- $('grid').innerHTML=list.length?list.map(e=>`<article class="card" style="${stc(e.status||'想收藏')}"><div class="photo">${e.image?`<img src="${esc(e.image)}" onerror="this.style.display='none'">`:`<div class="placeholder">${icon(e.category)}</div>`}<span class="status"><i></i>${esc(e.status||'想收藏')}</span></div><div class="content"><div class="meta"><span class="mc">${esc(e.category)}</span>${e.place?' · <span class="ms">'+esc(e.place)+'</span>':''}</div><div class="title">${esc(e.name)}</div><div class="desc">${esc(e.description||'尚未新增備註')}</div><div class="links">${e.source?`<a class="lbtn" href="${esc(e.source)}" target="_blank" rel="noopener">原始連結 ↗</a>`:''}${e.map?`<a class="lbtn map" href="${esc(e.map)}" target="_blank" rel="noopener">Google 地圖 ↗</a>`:''}<button type="button" class="lbtn edit" onclick="editEntry('${esc(e.id)}')">✎ 編輯</button></div></div></article>`).join(''):'<div class="empty">目前沒有符合的收藏。<br>可以新增一筆，或換個分類／進度／關鍵字搜尋。</div>';
+ $('heading').textContent=[active,activeSub,aS].filter(Boolean).join(' · ');
+ $('count').textContent=`${list.length} 個收藏`+(view==='list'?`・已完成 ${list.filter(e=>isDone(e.status)).length}`:'');
+ $('vtog').innerHTML=`<button type="button" class="${view==='card'?'on':''}" onclick="setView('card')">▦ 卡片</button><button type="button" class="${view==='list'?'on':''}" onclick="setView('list')">☰ 清單</button>`;
+ $('grid').className=view==='list'?'lst':'grid';
+ const empty='<div class="empty">目前沒有符合的收藏。<br>可以新增一筆，或換個分類／進度／關鍵字搜尋。</div>';
+ $('grid').innerHTML=!list.length?empty:view==='list'?listHtml(list):list.map(cardHtml).join('');
+}
+function render(){renderStats();renderFilters();renderItems()}
+function setView(v){view=v;try{localStorage.setItem('my-life-space-view',v)}catch(e){}renderItems()}
+async function toggleDone(id){
+ const e=entries.find(x=>x.id===id);if(!e)return;
+ const old=e.status;let next;
+ if(!isDone(old)){
+  if(!doneSt.length){alert('還沒有設定哪個進度算「完成」。請到進度的「⚙ 排序／改名」裡，按「算完成」。');return}
+  next=doneSt[0];prevSt[id]=old;try{localStorage.setItem('my-life-space-prevst',JSON.stringify(prevSt))}catch(x){}
+ }else{
+  const back=prevSt[id];
+  next=(back&&stList.includes(back)&&!isDone(back))?back:(stList.find(s=>!isDone(s))||stList[0]);
+ }
+ entries=entries.map(x=>x.id===id?{...x,status:next}:x);persist();render();
+ try{await dbUp({id},{status:next})}
+ catch(err){entries=entries.map(x=>x.id===id?{...x,status:old}:x);persist();render();console.error(err);alert('更新失敗：\n'+(err.message||err))}
 }
 function setCategory(c){active=c;activeSub='';render()}
 function icon(c){return c.includes('房間')?'⌂':c.includes('寶寶')?'♡':c.includes('北海道')?'❄':c.includes('購物')?'✧':'✿'}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-let imgData=''; // 直接上傳的圖片（壓縮後轉成文字存進資料庫）
+
+/* ---------- 圖片（優先上傳到 Supabase Storage；沒建立儲存空間時，自動改存在資料庫） ---------- */
 const IMG_HINT='已選擇上傳的圖片（貼上網址會取代它）';
 function showPrev(){const src=imgData||$('image').value.trim(),p=$('prev');if(!src){p.style.display='none';p.innerHTML='';return}p.style.display='flex';p.innerHTML=`<img src="${esc(src)}" onerror="this.style.display='none'"><button type="button" class="btn" onclick="clearImage()">移除圖片</button>`}
 function clearImage(){imgData='';$('image').value='';$('image').placeholder='貼上圖片網址 https://…';showPrev()}
+async function uploadToStorage(canvas){
+ try{
+  const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',QUAL));if(!blob)return null;
+  const path=`${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
+  const {error}=await supabaseClient.storage.from(BUCKET).upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000'});
+  if(error)throw error;
+  return supabaseClient.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+ }catch(e){console.warn('Storage 上傳失敗，改存在資料庫內：',e);return null}
+}
 function pickImage(ev){
  const f=ev.target.files[0];ev.target.value='';if(!f)return;
  const r=new FileReader();
  r.onload=()=>{const im=new Image();
-  im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  im.onload=async()=>{
+   const k=Math.min(1,MAXPX/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
-   imgData=c.toDataURL('image/jpeg',0.82);$('image').value='';$('image').placeholder=IMG_HINT;showPrev()};
+   imgBusy=true;$('prev').style.display='flex';$('prev').innerHTML='<span class="hint" style="margin:0">圖片處理中…</span>';
+   const url=await uploadToStorage(c);
+   imgBusy=false;
+   if(url){imgData='';$('image').value=url;$('image').placeholder='貼上圖片網址 https://…'}
+   else{imgData=c.toDataURL('image/jpeg',QUAL);$('image').value='';$('image').placeholder=IMG_HINT}
+   showPrev()};
   im.onerror=()=>alert('這個檔案無法讀取，請換一張 JPG／PNG 圖片。');im.src=r.result};
  r.readAsDataURL(f);
 }
+
+/* ---------- 新增／編輯／刪除 ---------- */
 function openForm(){
  if(!ready){alert('雲端資料尚未載入完成，請稍後再試。');return}
  $('entryForm').reset();fillCategorySelect(active!==ALL?active:'');
@@ -292,6 +427,7 @@ function editEntry(id){
 }
 async function saveEntry(ev){
  ev.preventDefault();if(!ready)return;
+ if(imgBusy){alert('圖片還在處理中，請等幾秒再按儲存。');return}
  const btn=$('saveBtn');btn.disabled=true;btn.textContent='儲存中…';
  try{
   const id=$('entryId').value,old=entries.find(x=>x.id===id),now=new Date().toISOString();
@@ -299,8 +435,11 @@ async function saveEntry(ev){
   for(let k of ['name','category','status','place','image','source','map'])e[k]=$(k).value.trim();
   e.description=$('description').value.trim();e.image=imgData||e.image;
   e.created_at=old?.created_at||now;e.updated_at=now;
-  const {error}=await supabaseClient.from('entries').upsert(e,{onConflict:'id'});if(error)throw error;
-  if(id)entries=entries.map(x=>x.id===id?e:x);else entries.unshift(e);
+  const keepImg=!!old&&!old.imgLoaded&&!e.image; // 舊圖片還在背景載入、而且這次沒動圖片：不要用空白蓋掉它
+  const row={...e};if(keepImg)delete row.image;
+  const {error}=await supabaseClient.from('entries').upsert(row,{onConflict:'id'});if(error)throw error;
+  const saved={...e,imgLoaded:!keepImg};
+  if(id)entries=entries.map(x=>x.id===id?saved:x);else entries.unshift(saved);
   persist();closeForm();render();setSync(`雲端同步完成 · ${entries.length} 個收藏`);
  }catch(err){console.error(err);alert('儲存失敗：\n'+err.message);setSync('儲存失敗：'+err.message,true)}
  finally{btn.disabled=false;btn.textContent='儲存'}
@@ -310,18 +449,35 @@ async function deleteEntry(){
  try{const {error}=await supabaseClient.from('entries').delete().eq('id',id);if(error)throw error;entries=entries.filter(x=>x.id!==id);persist();closeForm();render();setSync(`已刪除並同步 · ${entries.length} 個收藏`)}
  catch(err){console.error(err);alert('刪除失敗：\n'+err.message);setSync('刪除失敗：'+err.message,true)}
 }
-function exportData(){let blob=new Blob([JSON.stringify(entries,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-life-space-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
+/* ---------- 備份（含分類／子分類／進度設定） ---------- */
+async function exportData(){
+ if(imgLoading)await imgLoading; // 等圖片都載入完，備份才完整
+ const payload={app:'my-life-space',version:2,exported_at:new Date().toISOString(),settings:{cats:catList,subs,statuses:stList,done:doneSt},entries:entries.map(stripFlags)};
+ let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-life-space-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
 async function importData(ev){
  let f=ev.target.files[0];if(!f)return;
  let r=new FileReader();r.onload=async()=>{
   try{
-   let data=JSON.parse(r.result);if(!Array.isArray(data))throw Error('JSON 格式不是陣列');
+   let data=JSON.parse(r.result),settings=null;
+   if(Array.isArray(data)){/* 舊版備份：只有收藏 */}
+   else if(data&&Array.isArray(data.entries)){settings=data.settings||null;data=data.entries}
+   else throw Error('JSON 格式不正確');
    data=data.filter(x=>String(x.id)!==CATS_ID);
-   if(!confirm(`即將匯入 ${data.length} 筆資料。這會以備份內容取代雲端目前的收藏，確定繼續嗎？`))return;
+   if(!confirm(`即將匯入 ${data.length} 筆資料${settings?'和分類設定':''}。這會以備份內容取代雲端目前的收藏，確定繼續嗎？`))return;
    const rows=data.map(normalize);
-   const {error:delErr}=await supabaseClient.from('entries').delete().neq('id','');
-   if(delErr)throw delErr;
-   if(rows.length){const {error:upErr}=await supabaseClient.from('entries').upsert(rows,{onConflict:'id'});if(upErr)throw upErr}
+   await upsertRows(rows); // 先寫入備份內容，成功後才清掉備份裡沒有的舊資料，中途失敗也不會讓原本的資料消失
+   const keep=new Set(rows.map(x=>x.id));
+   const {data:cur,error:curErr}=await supabaseClient.from('entries').select('id');if(curErr)throw curErr;
+   const rm=cur.map(x=>String(x.id)).filter(id=>id!==CATS_ID&&!keep.has(id));
+   for(let i=0;i<rm.length;i+=100){const {error}=await supabaseClient.from('entries').delete().in('id',rm.slice(i,i+100));if(error)throw error}
+   if(settings){
+    if(Array.isArray(settings.cats)&&settings.cats.length)catList=settings.cats.map(String);
+    subs={};if(settings.subs&&typeof settings.subs==='object'&&!Array.isArray(settings.subs))for(const c in settings.subs)subs[c]=(settings.subs[c]||[]).map(String);
+    if(Array.isArray(settings.statuses)&&settings.statuses.length)stList=settings.statuses.map(String);
+    if(Array.isArray(settings.done))doneSt=settings.done.map(String);
+   }
    entries=rows;persist();reconcile();
    try{await saveCategories()}catch(e){console.error('分類設定儲存失敗：',e)}
    render();setSync(`匯入完成 · ${entries.length} 筆已同步至雲端`);
