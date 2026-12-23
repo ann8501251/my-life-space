@@ -504,5 +504,79 @@ async function importData(ev){
 }
 render();init();
 </script>
+ <!-- ===== 便利貼備忘錄：整段貼在 </body> 的正上方 ===== -->
+<style>
+.hwrap{display:flex;gap:24px;align-items:flex-start}.hmain{flex:1;min-width:0}
+.memo{position:relative;width:280px;max-width:100%;flex:none;padding:14px 14px 10px;background:linear-gradient(#fefaee,#fbf3dc);border:1px solid #ecdcab;box-shadow:0 6px 14px #3d372e1a;transform:rotate(.5deg);color:#6b5a33}
+.memo:before{content:"";position:absolute;top:-9px;left:calc(50% - 32px);width:64px;height:18px;background:#efe3c2b0;transform:rotate(-2deg)}
+.mhead{display:flex;justify-content:space-between;font-size:11px;color:#a98532}.mhead b{letter-spacing:2px}
+.mlist{max-height:200px;overflow-y:auto;margin:4px 0 8px}
+.mi{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed #ecdcab;font-size:12px;line-height:1.45}
+.mi input{margin:1px 0 0;width:14px;height:14px;accent-color:#a98532;flex:none}.mi span{flex:1;min-width:0;overflow-wrap:anywhere}
+.mi.done span{text-decoration:line-through;opacity:.55}
+.memo button{border:0;background:none;color:#a98532;cursor:pointer;font:inherit;padding:0 3px}
+.madd{display:flex;gap:6px}.madd input{flex:1;min-width:0;border:0;border-bottom:1.5px solid #dccb98;background:#fffdf7;padding:5px 7px;font:inherit;font-size:12px}
+.memo .madd button{width:26px;height:26px;border-radius:50%;background:#a98532;color:#fff;flex:none}
+.memo #mtog{font-size:11px;margin-top:7px}
+@media(max-width:760px){.hwrap{flex-direction:column}.hmain{width:100%}}
+</style>
+<script>
+(()=>{
+const header=document.querySelector('header');
+const wrap=document.createElement('div');wrap.className='hwrap';
+const main=document.createElement('div');main.className='hmain';
+main.append(...header.children);
+const box=document.createElement('aside');box.className='memo';
+box.innerHTML=`<div class="mhead"><b>RECENT TO-DO</b><span id="mcount">載入中…</span></div><div class="mlist" id="mlist"></div><div class="madd"><input id="min" maxlength="100" placeholder="寫下一件事，按 Enter 新增" aria-label="新增待辦"><button type="button" id="mbtn" aria-label="新增">＋</button></div><button type="button" id="mtog"></button>`;
+wrap.append(main,box);header.append(wrap);
+
+let memo=[],showDone=false;
+function draw(){
+ const todo=memo.filter(m=>!m.done),done=memo.filter(m=>m.done);
+ $('mcount').textContent=todo.length+' 件待辦';
+ $('mlist').innerHTML=[...todo,...(showDone?done:[])].map(m=>`<div class="mi ${m.done?'done':''}" data-id="${esc(m.id)}"><input type="checkbox" ${m.done?'checked':''} aria-label="完成"><span>${esc(m.text)}</span><button type="button" aria-label="刪除">×</button></div>`).join('');
+ $('mtog').textContent=done.length?`已完成 · ${done.length} ${showDone?'▴':'▾'}`:'';
+}
+async function read(){
+ const {data,error}=await supabaseClient.from('entries').select('description').eq('id',CATS_ID).maybeSingle();
+ if(error)throw error;
+ return data?JSON.parse(data.description):null;
+}
+// 備忘錄跟分類設定存在同一筆雲端資料；讓原本的「儲存分類」不會蓋掉備忘錄
+window.doSaveCategories=async function(){
+ const old=await read(),now=new Date().toISOString();
+ const {error}=await supabaseClient.from('entries').upsert({id:CATS_ID,name:'【分類設定】請勿刪除',category:FALLBACK,status:'想收藏',description:JSON.stringify({cats:catList,subs,statuses:stList,done:doneSt,order,memo:(old&&old.memo)||[]}),place:'',image:'',source:'',map:'',created_at:now,updated_at:now},{onConflict:'id'});
+ if(error)throw error;
+};
+function change(fn){
+ const run=async()=>{
+  const v=await read();
+  if(!v||Array.isArray(v))throw Error('雲端資料尚未準備好，請稍後再試');
+  v.memo=fn(v.memo||[]);
+  const {error}=await supabaseClient.from('entries').update({description:JSON.stringify(v),updated_at:new Date().toISOString()}).eq('id',CATS_ID);
+  if(error)throw error;
+  memo=v.memo;draw();
+ };
+ const p=saveQ.then(run,run);saveQ=p.catch(()=>{});
+ return p.then(()=>true,e=>{alert('備忘錄儲存失敗：\n'+(e.message||e));draw();return false});
+}
+async function add(){
+ const input=$('min'),text=input.value.trim();if(!text)return;
+ input.value='';
+ const item={id:'m'+Date.now(),text,done:false};
+ if(!await change(L=>[...L,item]))input.value=text;
+}
+$('mbtn').onclick=add;
+$('min').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();add()}}; // 中文選字時按 Enter 不會誤送出
+$('mtog').onclick=()=>{showDone=!showDone;draw()};
+$('mlist').onclick=e=>{
+ const row=e.target.closest('.mi');if(!row)return;
+ const id=row.dataset.id;
+ if(e.target.tagName==='BUTTON'){if(confirm('刪除這件事？'))change(L=>L.filter(m=>m.id!==id))}
+ else if(e.target.tagName==='INPUT'){const done=e.target.checked;change(L=>L.map(m=>m.id===id?{...m,done}:m))}
+};
+read().then(v=>{memo=(v&&v.memo)||[];draw()}).catch(()=>{$('mcount').textContent='載入失敗，請重新整理'});
+})();
+</script>
 </body>
 </html>
